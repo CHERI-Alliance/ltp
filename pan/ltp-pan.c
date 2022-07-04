@@ -273,7 +273,6 @@ int main(int argc, char **argv)
 			} else {
 				switch (modifier) {
 				case 's':
-					run_time = run_time;
 					break;
 				case 'm':
 					run_time = run_time * 60;
