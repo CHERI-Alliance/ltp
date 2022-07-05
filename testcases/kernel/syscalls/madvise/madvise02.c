@@ -145,7 +145,7 @@ static void setup(void)
 	nonalign = file1 + 100;
 
 	ptr_addr = SAFE_MALLOC(st.st_size);
-	tmp_addr = (void*)LTP_ALIGN((long)ptr_addr, pagesize);
+	tmp_addr = (void*)LTP_ALIGN((uintptr_t)ptr_addr, pagesize);
 
 	/* unmap as last step to avoid subsequent mmap(s) pick same address */
 	SAFE_MUNMAP(file2 + st.st_size - pagesize, pagesize);
