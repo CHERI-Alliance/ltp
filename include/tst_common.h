@@ -22,7 +22,7 @@
 /* Round x to the next multiple of a.
  * a should be a power of 2.
  */
-#define LTP_ALIGN(x, a)    __LTP_ALIGN_MASK(x, (typeof(x))(a) - 1)
+#define LTP_ALIGN(x, a)    __LTP_ALIGN_MASK(x, (a) - 1)
 #define __LTP_ALIGN_MASK(x, mask)  (((x) + (mask)) & ~(mask))
 
 /**
