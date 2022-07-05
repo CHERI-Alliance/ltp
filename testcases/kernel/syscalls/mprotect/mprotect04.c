@@ -180,20 +180,20 @@ typedef struct {
  * Copy page where &exec_func resides. Also try to copy subsequent page
  * in case exec_func is close to page boundary.
  */
-static void *get_func(void *mem, uintptr_t *func_page_offset)
+static void *get_func(void *mem, size_t *func_page_offset)
 {
-	uintptr_t page_sz = getpagesize();
-	uintptr_t page_mask = ~(page_sz - 1);
+	size_t page_sz = getpagesize();
+	size_t page_mask = ~(page_sz - 1);
 	void *func_copy_start, *page_to_copy;
 	void *mem_start = mem;
 
 #ifdef USE_FUNCTION_DESCRIPTORS
 	func_descr_t *opd =  (func_descr_t *)&exec_func;
-	*func_page_offset = (uintptr_t)opd->entry & (page_sz - 1);
+	*func_page_offset = (size_t)opd->entry & (page_sz - 1);
 	func_copy_start = mem + *func_page_offset;
 	page_to_copy = (void *)((uintptr_t)opd->entry & page_mask);
 #else
-	*func_page_offset = (uintptr_t)&exec_func & (page_sz - 1);
+	*func_page_offset = (size_t)&exec_func & (page_sz - 1);
 	func_copy_start = mem + *func_page_offset;
 	page_to_copy = (void *)((uintptr_t)&exec_func & page_mask);
 #endif
@@ -227,7 +227,7 @@ static void *get_func(void *mem, uintptr_t *func_page_offset)
 static void testfunc_protexec(void)
 {
 	func_ptr_t func;
-	uintptr_t func_page_offset;
+	size_t func_page_offset;
 	void *p;
 
 	sig_caught = 0;
