@@ -128,7 +128,7 @@ static void setup(void)
 
 	/* addr3 is outside the address space of the process */
 	SAFE_GETRLIMIT(NULL, RLIMIT_DATA, &rl);
-	addr3 = (char *)rl.rlim_max;
+	addr3 = (char *)(uintptr_t)rl.rlim_max;
 
 	/* memory pointed to by addr4 was not mapped */
 	addr4 = sbrk(0) + (4 * page_sz);

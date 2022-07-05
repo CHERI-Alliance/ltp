@@ -50,7 +50,7 @@ static void setup(void)
 			     MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 
 	SAFE_GETRLIMIT(RLIMIT_DATA, &brkval);
-	map_addr_out = (char *)brkval.rlim_max;
+	map_addr_out = (char *)(uintptr_t)brkval.rlim_max;
 }
 
 static void cleanup(void)

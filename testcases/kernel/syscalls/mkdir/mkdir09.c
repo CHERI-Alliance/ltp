@@ -112,7 +112,7 @@ static void verify_mkdir(void)
 	done = 0;
 	for (i = 0; i < child_groups * NCHILD; i++) {
 		SAFE_PTHREAD_CREATE(&child_thread[i], NULL,
-			child_thread_func, (void *)i);
+			child_thread_func, (void *)(intptr_t)i);
 	}
 
 	sleep(test_time);

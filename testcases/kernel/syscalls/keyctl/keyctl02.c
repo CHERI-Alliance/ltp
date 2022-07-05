@@ -67,13 +67,13 @@ static void do_test(void)
 			tst_brk(TBROK | TERRNO, "Failed to add key");
 
 		SAFE_PTHREAD_CREATE(&pth[0], NULL, do_read,
-			(void *)(unsigned long)key);
+			(void *)(uintptr_t)key);
 		SAFE_PTHREAD_CREATE(&pth[1], NULL, do_revoke,
-			(void *)(unsigned long)key);
+			(void *)(uintptr_t)key);
 		SAFE_PTHREAD_CREATE(&pth[2], NULL, do_read,
-			(void *)(unsigned long)key);
+			(void *)(uintptr_t)key);
 		SAFE_PTHREAD_CREATE(&pth[3], NULL, do_revoke,
-			(void *)(unsigned long)key);
+			(void *)(uintptr_t)key);
 
 		SAFE_PTHREAD_JOIN(pth[0], NULL);
 		SAFE_PTHREAD_JOIN(pth[1], NULL);

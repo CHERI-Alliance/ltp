@@ -14,9 +14,9 @@
 #include "tst_test.h"
 
 #ifdef __ia64__
-# define HIGH_ADDR ((void *)(0xa000000000000000UL))
+# define HIGH_ADDR ((void *)(uintptr_t)(0xa000000000000000UL))
 #else
-# define HIGH_ADDR ((void *)(-page_size))
+# define HIGH_ADDR ((void *)(uintptr_t)(-page_size))
 #endif
 
 #define TEMPFILE "mmapfile"

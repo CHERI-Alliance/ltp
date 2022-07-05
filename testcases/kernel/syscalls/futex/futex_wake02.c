@@ -65,7 +65,7 @@ static void do_child(void)
 	pthread_t t[55];
 
 	for (i = 0; i < (int)ARRAY_SIZE(t); i++)
-		SAFE_PTHREAD_CREATE(&t[i], NULL, threaded, (void*)((long)i));
+		SAFE_PTHREAD_CREATE(&t[i], NULL, threaded, (void*)((intptr_t)i));
 
 	while (wait_for_threads(ARRAY_SIZE(t)))
 		usleep(100);

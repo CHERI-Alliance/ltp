@@ -155,7 +155,7 @@ futex_wake_op(enum futex_fn_type fntype, futex_t *uaddr, futex_t *uaddr2,
 	      int nr_wake, int nr_wake2, int wake_op, int opflags)
 {
 	return futex_syscall(fntype, uaddr, FUTEX_WAKE_OP, nr_wake,
-			     (void *)((unsigned long)nr_wake2), uaddr2, wake_op,
+			     (void *)((uintptr_t)nr_wake2), uaddr2, wake_op,
 			     opflags);
 }
 
@@ -172,7 +172,7 @@ futex_requeue(enum futex_fn_type fntype, futex_t *uaddr, futex_t *uaddr2,
 	      int nr_wake, int nr_requeue, int opflags)
 {
 	return futex_syscall(fntype, uaddr, FUTEX_REQUEUE, nr_wake,
-			     (void *)((unsigned long)nr_requeue), uaddr2, 0,
+			     (void *)((uintptr_t)nr_requeue), uaddr2, 0,
 			     opflags);
 }
 
@@ -186,7 +186,7 @@ futex_cmp_requeue(enum futex_fn_type fntype, futex_t *uaddr, futex_t val,
 		  futex_t *uaddr2, int nr_wake, int nr_requeue, int opflags)
 {
 	return futex_syscall(fntype, uaddr, FUTEX_CMP_REQUEUE, nr_wake,
-			     (void *)((unsigned long)nr_requeue), uaddr2, val,
+			     (void *)((uintptr_t)nr_requeue), uaddr2, val,
 			     opflags);
 }
 
@@ -218,7 +218,7 @@ futex_cmp_requeue_pi(enum futex_fn_type fntype, futex_t *uaddr, futex_t val,
 		     futex_t *uaddr2, int nr_wake, int nr_requeue, int opflags)
 {
 	return futex_syscall(fntype, uaddr, FUTEX_CMP_REQUEUE_PI, nr_wake,
-			     (void *)((unsigned long)nr_requeue), uaddr2, val,
+			     (void *)((uintptr_t)nr_requeue), uaddr2, val,
 			     opflags);
 }
 

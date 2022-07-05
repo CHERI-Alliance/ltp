@@ -144,7 +144,7 @@ static void *nowait_reader(void *unused LTP_ATTRIBUTE_UNUSED)
 	        "Number of full_reads %u, short reads %u, zero len reads %u, EAGAIN(s) %u",
 		full_read_cnt, short_read_cnt, zero_read_cnt, eagain_cnt);
 
-	return (void*)(long)eagain_cnt;
+	return (void*)(uintptr_t)eagain_cnt;
 }
 
 static void *writer_thread(void *unused)

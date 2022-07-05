@@ -34,7 +34,7 @@ static void *threaded(void *arg)
 	if (ret != 1)
 		tst_res(TFAIL, "futex_wake() returned %li", ret);
 
-	return (void*)ret;
+	return (void*)(intptr_t)ret;
 }
 
 static void run(void)
@@ -43,7 +43,7 @@ static void run(void)
 	long res, pid = getpid();
 	pthread_t t;
 
-	SAFE_PTHREAD_CREATE(&t, NULL, threaded, (void*)pid);
+	SAFE_PTHREAD_CREATE(&t, NULL, threaded, (void*)(intptr_t)pid);
 
 	res = futex_wait(tv->fntype, &futex, futex, NULL, FUTEX_PRIVATE_FLAG);
 	if (res) {
