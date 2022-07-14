@@ -70,7 +70,7 @@ void clearbuf(void)
 		buf[i] = '\0';
 }
 
-#if !defined(__UCLIBC__)
+#ifdef __GLIBC__
 
 int main(int argc, char *argv[])
 {
@@ -242,11 +242,11 @@ int blexit(void)
 	return 0;
 }
 
-#else
+#else /* __GLIBC__ */
 
 int main(void)
 {
-	tst_brkm(TCONF, NULL, "test is not available on uClibc");
+	tst_brkm(TCONF, NULL, "test is only available on glibc");
 }
 
-#endif /* if !defined(__UCLIBC__) */
+#endif /* __GLIBC__ */
