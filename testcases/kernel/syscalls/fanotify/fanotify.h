@@ -12,6 +12,7 @@
 #include <sys/stat.h>
 #include <errno.h>
 #include "lapi/fanotify.h"
+#include <linux/types.h>
 #include "lapi/fcntl.h"
 
 static inline int safe_fanotify_init(const char *file, const int lineno,
