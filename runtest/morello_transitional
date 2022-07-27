@@ -250,7 +250,8 @@ open09 open09
 open10 open10
 open11 open11
 open12 open12
-open13 open13
+# The wrappers for fchmod and fchown in Musl and fchown in Bionic allow O_PATH file descriptor, so skip the test.
+#open13 open13
 open14 open14
 
 openat01 openat01
