@@ -20,6 +20,8 @@ BUILD_DIR="${BUILD_DIR:-$SRC_DIR/../ltp-build}"
 
 MAKE_OPTS="-j$(getconf _NPROCESSORS_ONLN)"
 MAKE_OPTS_OUT_TREE="$MAKE_OPTS -C $BUILD_DIR -f $SRC_DIR/Makefile top_srcdir=$SRC_DIR top_builddir=$BUILD_DIR"
+# Specify targets if requested
+MAKE_TARGETS="${TARGETS:+COMMON_TARGETS=\"$TARGETS\"}"
 
 get_opt_val()
 {
@@ -131,13 +133,13 @@ configure_cross()
 
 build_in_tree()
 {
-	make $MAKE_OPTS
+	eval make $MAKE_OPTS $MAKE_TARGETS
 }
 
 build_out_tree()
 {
 	cd $BUILD_DIR
-	make $MAKE_OPTS_OUT_TREE
+	eval make $MAKE_OPTS_OUT_TREE $MAKE_TARGETS
 }
 
 test_in_tree()
@@ -153,13 +155,13 @@ test_out_tree()
 
 install_in_tree()
 {
-	make $MAKE_OPTS install
+	eval make $MAKE_OPTS $MAKE_TARGETS install
 }
 
 install_out_tree()
 {
 	cd $BUILD_DIR
-	make $MAKE_OPTS_OUT_TREE DESTDIR="$prefix" install
+	eval make $MAKE_OPTS_OUT_TREE $MAKE_TARGETS DESTDIR="$prefix" install
 }
 
 usage()
