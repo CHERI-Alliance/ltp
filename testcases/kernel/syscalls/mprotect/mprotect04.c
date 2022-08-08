@@ -35,6 +35,9 @@
 #include <string.h>
 #include <sys/mman.h>
 #include <stdlib.h>
+#ifdef __CHERI_PURE_CAPABILITY__
+#include <cheriintrin.h>
+#endif
 
 #include "test.h"
 #include "safe_macros.h"
@@ -186,16 +189,21 @@ static void *get_func(void *mem, size_t *func_page_offset)
 	size_t page_mask = ~(page_sz - 1);
 	void *func_copy_start, *page_to_copy;
 	void *mem_start = mem;
+#ifdef __CHERI_PURE_CAPABILITY__
+	void *exec_func_ptr = cheri_address_set(cheri_pcc_get(), &exec_func);
+#else
+	void *exec_func_ptr = &exec_func;
+#endif
 
 #ifdef USE_FUNCTION_DESCRIPTORS
-	func_descr_t *opd =  (func_descr_t *)&exec_func;
+	func_descr_t *opd =  (func_descr_t *)exec_func_ptr;
 	*func_page_offset = (size_t)opd->entry & (page_sz - 1);
 	func_copy_start = mem + *func_page_offset;
 	page_to_copy = (void *)((uintptr_t)opd->entry & page_mask);
 #else
-	*func_page_offset = (size_t)&exec_func & (page_sz - 1);
+	*func_page_offset = (size_t)exec_func_ptr & (page_sz - 1);
 	func_copy_start = mem + *func_page_offset;
-	page_to_copy = (void *)((uintptr_t)&exec_func & page_mask);
+	page_to_copy = (void *)((uintptr_t)exec_func_ptr & page_mask);
 #endif
 	tst_resm(TINFO, "exec_func: %p, page_to_copy: %p",
 		&exec_func, page_to_copy);
