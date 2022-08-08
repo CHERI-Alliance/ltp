@@ -21,6 +21,19 @@ BUILD_DIR="${BUILD_DIR:-$SRC_DIR/../ltp-build}"
 MAKE_OPTS="-j$(getconf _NPROCESSORS_ONLN)"
 MAKE_OPTS_OUT_TREE="$MAKE_OPTS -C $BUILD_DIR -f $SRC_DIR/Makefile top_srcdir=$SRC_DIR top_builddir=$BUILD_DIR"
 
+get_opt_val()
+{
+	local opts_str=" $1"
+	local opt_name="$2"
+	local val
+
+	val=${opts_str##* --${opt_name}=}
+	[ "$opts_str" = "$val" ] && return # Not found
+	val=${val%% *}
+
+	echo "${val}"
+}
+
 run_configure()
 {
 	local configure="$1"
@@ -97,15 +110,23 @@ configure_cross()
 {
 	local tree="$1"
 	local prefix="$2"
-	local host=$(basename "${CC%-gcc}")
 
-	if [ "$host" = "gcc" ]; then
-		echo "Invalid CC variable for cross compilation: $CC (clang not supported)" >&2
-		exit 1
+	local host=$(get_opt_val "$CONFIGURE_OPT_EXTRA" "host")
+	local host_opt=""
+
+	if [ -z "$host" ]; then
+		host=$(basename "${CC%-gcc}")
+
+		if [ "$host" = "gcc" ]; then
+			echo "Invalid CC variable for cross compilation: $CC (clang not supported)" >&2
+			exit 1
+		fi
+
+		host_opt="--host=$host"
 	fi
 
 	echo "===== cross-compile ${host} ${1}-tree build into $prefix ====="
-	eval configure_${tree}_tree "--host=$host"
+	eval configure_${tree}_tree $host_opt
 }
 
 build_in_tree()
