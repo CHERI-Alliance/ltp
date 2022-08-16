@@ -53,7 +53,9 @@ CPPFLAGS		+= -I$(abs_srcdir) -I$(abs_srcdir)/../utils
 SRCS			?= $(sort $(wildcard $(abs_srcdir)/*.c))
 
 MAKE_TARGETS		:= $(notdir $(patsubst %.c,%,$(SRCS)))
+ifneq ($(TST_COMPAT_16_SYSCALL),no)
 MAKE_TARGETS		+= $(addsuffix _16,$(MAKE_TARGETS))
+endif
 
 DEF_16			:= TST_USE_COMPAT16_SYSCALL
 
