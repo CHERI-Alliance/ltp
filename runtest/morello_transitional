@@ -193,10 +193,6 @@ madvise10 madvise10
 
 mmap001 mmap001 -m 1
 
-mmap1 mmap1
-mmap2 mmap2 -a -p
-mmap3 mmap3 -p
-
 mmap01 mmap01
 mmap02 mmap02
 mmap03 mmap03
