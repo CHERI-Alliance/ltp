@@ -70,7 +70,17 @@ static void verify_brk(void)
 	tst_res(TPASS, "brk() works fine");
 }
 
+static void setup(void)
+{
+#ifdef __CHERI_PURE_CAPABILITY__
+	TST_EXP_FAIL(syscall(__NR_brk, 0), ENOSYS,
+				 "brk is not implemented in purecap");
+	tst_brk(TCONF, "Cannot test brk in purecap: syscall not implemented.");
+#endif
+}
+
 static struct tst_test test = {
+	.setup = setup,
 	.test_all = verify_brk,
 	.test_variants = 2,
 };

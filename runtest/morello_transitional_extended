@@ -1,5 +1,8 @@
 #DESCRIPTION: Morello transitional extended ABI system calls
 
+brk01 brk01
+brk02 brk02
+
 epoll_create01 epoll_create01
 epoll_create02 epoll_create02
 epoll_create1_01 epoll_create1_01
