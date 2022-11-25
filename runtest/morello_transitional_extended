@@ -47,6 +47,14 @@ keyctl07 keyctl07
 keyctl08 keyctl08
 keyctl09 keyctl09
 
+ptrace01 ptrace01
+ptrace02 ptrace02
+ptrace03 ptrace03
+ptrace05 ptrace05
+# Broken test; See: testcases/kernel/syscalls/ptrace/Makefile for more details.
+#ptrace06 ptrace06
+ptrace11 ptrace11
+
 semctl01 semctl01
 semctl02 semctl02
 semctl03 semctl03
