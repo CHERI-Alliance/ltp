@@ -39,22 +39,20 @@ static inline key_serial_t request_key(const char *type,
 		type, description, callout_info, destringid);
 }
 
-static inline long keyctl(int cmd, ...)
+#define __keyctl(cmd, arg2, arg3, arg4, arg5, ...)		\
+({								\
+	long result;						\
+	result = tst_syscall(__NR_keyctl, (cmd),		\
+			     (arg2), (arg3), (arg4), (arg5));	\
+	result;							\
+})
+
+#define keyctl(cmd, ...) \
+	__keyctl((cmd), ##__VA_ARGS__, 0, 0, 0, 0)
+
+
+static inline key_serial_t keyctl_join_session_keyring(const char *name)
 {
-	va_list va;
-	uintptr_t arg2, arg3, arg4, arg5;
-
-	va_start(va, cmd);
-	arg2 = va_arg(va, uintptr_t);
-	arg3 = va_arg(va, uintptr_t);
-	arg4 = va_arg(va, uintptr_t);
-	arg5 = va_arg(va, uintptr_t);
-	va_end(va);
-
-	return tst_syscall(__NR_keyctl, cmd, arg2, arg3, arg4, arg5);
-}
-
-static inline key_serial_t keyctl_join_session_keyring(const char *name) {
 	return keyctl(KEYCTL_JOIN_SESSION_KEYRING, name);
 }
 
