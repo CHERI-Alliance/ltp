@@ -16,8 +16,8 @@ clock_gettime04 clock_gettime04
 clone01 clone01
 clone02 clone02
 clone03 clone03
-#MUSL - pending fix in Musl 1.5
-#clone04 clone04
+#MUSL - depends on Musl release >= morello-release-1.5.0
+clone04 clone04
 clone05 clone05
 clone06 clone06
 clone07 clone07
@@ -111,8 +111,8 @@ futex_wake03 futex_wake03
 futex_wake04 futex_wake04
 futex_wait_bitset01 futex_wait_bitset01
 
-#MUSL - pending fix in Musl 1.5
-#getcwd01 getcwd01
+#MUSL - depends on Musl release >= morello-release-1.5.0
+getcwd01 getcwd01
 getcwd02 getcwd02
 getcwd03 getcwd03
 getcwd04 getcwd04
@@ -167,11 +167,11 @@ getuid03 getuid03
 
 kill02 kill02
 kill03 kill03
-#KERN - pending fix in kernel (shmat pcuabi changes)
-#kill05 kill05
+#KERN - depends on Morello Linux kernel release >= morello-release-1.5.0
+kill05 kill05
 kill06 kill06
-#KERN - pending fix in kernel (shmat pcuabi changes)
-#kill07 kill07
+#KERN - depends on Morello Linux kernel release >= morello-release-1.5.0
+kill07 kill07
 kill08 kill08
 kill09 kill09
 kill10 kill10
@@ -215,8 +215,8 @@ mmap14 mmap14
 mmap15 mmap15
 mmap16 mmap16
 mmap17 mmap17
-#MUSL - pending fix in Musl 1.5
-#mmap18 mmap18
+#MUSL - depends on Musl release >= morello-release-1.5.0
+mmap18 mmap18
 mmap19 mmap19
 
 mprotect01 mprotect01
@@ -261,8 +261,8 @@ openat203 openat203
 prctl01 prctl01
 prctl02 prctl02
 prctl03 prctl03
-#KERN - pending kernel fix merge
-#prctl04 prctl04
+#KERN - depends on Morello Linux kernel release >= morello-release-1.5.0
+prctl04 prctl04
 prctl05 prctl05
 prctl06 prctl06
 prctl07 prctl07
@@ -393,22 +393,22 @@ wait401 wait401
 wait402 wait402
 wait403 wait403
 
-#MUSL - pending fix in Musl 1.5
-#waitid01 waitid01
+#MUSL - depends on Musl release >= morello-release-1.5.0
+waitid01 waitid01
 waitid02 waitid02
 waitid03 waitid03
 waitid04 waitid04
 waitid05 waitid05
 waitid06 waitid06
-#MUSL - pending fix in Musl 1.5
-#waitid07 waitid07
-#MUSL - pending fix in Musl 1.5
-#waitid08 waitid08
+#MUSL - depends on Musl release >= morello-release-1.5.0
+waitid07 waitid07
+#MUSL - depends on Musl release >= morello-release-1.5.0
+waitid08 waitid08
 waitid09 waitid09
-#MUSL - pending fix in Musl 1.5
-#waitid10 waitid10
-#MUSL - pending fix in Musl 1.5
-#waitid11 waitid11
+#MUSL - depends on Musl release >= morello-release-1.5.0
+waitid10 waitid10
+#MUSL - depends on Musl release >= morello-release-1.5.0
+waitid11 waitid11
 
 write01 write01
 write02 write02
