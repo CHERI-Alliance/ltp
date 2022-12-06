@@ -1,9 +1,12 @@
 #DESCRIPTION: Morello transitional extended ABI system calls
 
+#KERN - depends on Morello Linux kernel release > morello-release-1.5.0
 brk01 brk01
 brk02 brk02
 
+#KERN - epoll_*: depends on Morello Linux kernel release >= morello-release-1.5.0
 epoll_create01 epoll_create01
+#MUSL - depends on Musl release >= morello-release-1.5.0
 epoll_create02 epoll_create02
 epoll_create1_01 epoll_create1_01
 epoll_create1_02 epoll_create1_02
@@ -24,6 +27,7 @@ epoll_pwait03 epoll_pwait03
 epoll_pwait04 epoll_pwait04
 epoll_pwait05 epoll_pwait05
 
+#KERN - io_*: depends on Morello Linux kernel release >= morello-release-1.5.0
 io_cancel01 io_cancel01
 io_cancel02 io_cancel02
 io_destroy01 io_destroy01
@@ -37,6 +41,7 @@ io_submit01 io_submit01
 io_submit02 io_submit02
 io_submit03 io_submit03
 
+#KERN - keyctl*: depends on Morello Linux kernel release >= morello-release-1.5.0
 keyctl01 keyctl01
 keyctl02 keyctl02
 keyctl03 keyctl03
@@ -73,6 +78,7 @@ semop01 semop01
 semop02 semop02
 semop03 semop03
 
+#KERN - shmat*: depends on Morello Linux kernel release >= morello-release-1.5.0
 shmat01 shmat01
 shmat02 shmat02
 shmat03 shmat03
