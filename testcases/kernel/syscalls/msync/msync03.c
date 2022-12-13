@@ -120,7 +120,8 @@ static void setup(void)
 		nwrite += BUF_SIZE;
 	}
 
-	addr1 = SAFE_MMAP(cleanup, 0, page_sz, PROT_READ | PROT_WRITE,
+	/* addr4 will point to the second page which will be unmapped. */
+	addr1 = SAFE_MMAP(cleanup, 0, page_sz*2, PROT_READ | PROT_WRITE,
 			  MAP_SHARED | MAP_LOCKED, fd, 0);
 
 	/* addr2 is not a multiple of PAGESIZE */
@@ -130,8 +131,9 @@ static void setup(void)
 	SAFE_GETRLIMIT(NULL, RLIMIT_DATA, &rl);
 	addr3 = (char *)(uintptr_t)rl.rlim_max;
 
-	/* memory pointed to by addr4 was not mapped */
-	addr4 = sbrk(0) + (4 * page_sz);
+	/* memory pointed to by addr4 is not mapped */
+	addr4 = addr1 + page_sz;
+	SAFE_MUNMAP(cleanup, addr4, page_sz);
 }
 
 static void msync_verify(struct test_case_t *tc)
