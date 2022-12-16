@@ -11,8 +11,14 @@
 #include <unistd.h>
 #include <stdint.h>
 #include <inttypes.h>
+#include <linux/types.h>
 #include "config.h"
 #include "lapi/syscalls.h"
+
+/* Remove once API transition is complete. */
+#ifndef __aligned_u64ptr
+#define __aligned_u64ptr __aligned_kernel_uintptr_t
+#endif
 
 /* sched_attr is not defined in glibc < 2.41 */
 #ifndef SCHED_ATTR_SIZE_VER0
@@ -51,28 +57,28 @@ static inline int sched_getattr(pid_t pid, struct sched_attr *attr,
 
 #ifndef HAVE_CLONE3
 struct clone_args {
-	uint64_t __attribute__((aligned(8))) flags;
-	uint64_t __attribute__((aligned(8))) pidfd;
-	uint64_t __attribute__((aligned(8))) child_tid;
-	uint64_t __attribute__((aligned(8))) parent_tid;
-	uint64_t __attribute__((aligned(8))) exit_signal;
-	uint64_t __attribute__((aligned(8))) stack;
-	uint64_t __attribute__((aligned(8))) stack_size;
-	uint64_t __attribute__((aligned(8))) tls;
-	uint64_t __attribute__((aligned(8))) set_tid;
-	uint64_t __attribute__((aligned(8))) set_tid_size;
-	uint64_t __attribute__((aligned(8))) cgroup;
+	__aligned_u64 flags;
+	__aligned_u64ptr pidfd;
+	__aligned_u64ptr child_tid;
+	__aligned_u64ptr parent_tid;
+	__aligned_u64 exit_signal;
+	__aligned_u64ptr stack;
+	__aligned_u64 stack_size;
+	__aligned_u64ptr tls;
+	__aligned_u64ptr set_tid;
+	__aligned_u64 set_tid_size;
+	__aligned_u64 cgroup;
 };
 
 struct clone_args_minimal {
-	uint64_t __attribute__((aligned(8))) flags;
-	uint64_t __attribute__((aligned(8))) pidfd;
-	uint64_t __attribute__((aligned(8))) child_tid;
-	uint64_t __attribute__((aligned(8))) parent_tid;
-	uint64_t __attribute__((aligned(8))) exit_signal;
-	uint64_t __attribute__((aligned(8))) stack;
-	uint64_t __attribute__((aligned(8))) stack_size;
-	uint64_t __attribute__((aligned(8))) tls;
+	__aligned_u64 flags;
+	__aligned_u64ptr pidfd;
+	__aligned_u64ptr child_tid;
+	__aligned_u64ptr parent_tid;
+	__aligned_u64 exit_signal;
+	__aligned_u64ptr stack;
+	__aligned_u64 stack_size;
+	__aligned_u64ptr tls;
 };
 
 static inline int clone3(struct clone_args *args, size_t size)
