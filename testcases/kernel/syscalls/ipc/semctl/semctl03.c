@@ -19,28 +19,16 @@ static int sem_id = -1;
 static int bad_id = -1;
 
 static struct semid_ds sem_ds;
-static union semun sem_un = {.buf = &sem_ds};
-static void *semds_ptr = &sem_un;
+static void *semds_ptr = &sem_ds;
 static void *bad_ptr;
-static union semun arg = {0};
 
-static int libc_semctl(int semid, int semnum, int cmd, ...)
+static int libc_semctl(int semid, int semnum, int cmd, union semun arg)
 {
-	va_list ap;
-
-	va_start(ap, cmd);
-	arg = va_arg(ap, union semun);
-	va_end(ap);
 	return semctl(semid, semnum, cmd, arg);
 }
 
-static int sys_semctl(int semid, int semnum, int cmd, ...)
+static int sys_semctl(int semid, int semnum, int cmd, union semun arg)
 {
-	va_list ap;
-
-	va_start(ap, cmd);
-	arg = va_arg(ap, union semun);
-	va_end(ap);
 	return tst_syscall(__NR_semctl, semid, semnum, cmd, arg);
 }
 
@@ -59,7 +47,7 @@ static struct tcases {
 
 static struct test_variants
 {
-	int (*semctl)(int semid, int semnum, int cmd, ...);
+	int (*semctl)(int semid, int semnum, int cmd, union semun arg);
 	char *desc;
 } variants[] = {
 	{ .semctl = libc_semctl, .desc = "libc semctl()"},
@@ -72,13 +60,14 @@ static void verify_semctl(unsigned int n)
 {
 	struct tcases *tc = &tests[n];
 	struct test_variants *tv = &variants[tst_variant];
+	union semun arg = {.buf = *(tc->buf)};
 
 	if (tc->error == EFAULT && tv->semctl == libc_semctl) {
 		tst_res(TCONF, "EFAULT is skipped for libc variant");
 		return;
 	}
 
-	TST_EXP_FAIL(tv->semctl(*(tc->sem_id), 0, tc->ipc_cmd, *(tc->buf)),
+	TST_EXP_FAIL(tv->semctl(*(tc->sem_id), 0, tc->ipc_cmd, arg),
 		tc->error, "semctl() with %s", tc->message);
 }
 
