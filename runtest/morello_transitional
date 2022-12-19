@@ -35,6 +35,7 @@ execve02 execve02
 execve03 execve03
 execve04 execve04
 execve05 execve05 -i 5 -n 32
+execve06 execve06
 
 exit01 exit01
 exit02 exit02
