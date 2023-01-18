@@ -52,6 +52,21 @@ keyctl07 keyctl07
 keyctl08 keyctl08
 keyctl09 keyctl09
 
+mq_open01 mq_open01
+mq_notify01 mq_notify01
+mq_notify02 mq_notify02
+mq_timedsend01 mq_timedsend01
+mq_timedreceive01 mq_timedreceive01
+mq_unlink01 mq_unlink01
+
+pidfd_open01 pidfd_open01
+pidfd_open02 pidfd_open02
+pidfd_open03 pidfd_open03
+pidfd_open04 pidfd_open04
+pidfd_send_signal01 pidfd_send_signal01
+pidfd_send_signal02 pidfd_send_signal02
+pidfd_send_signal03 pidfd_send_signal03
+
 ptrace01 ptrace01
 ptrace02 ptrace02
 ptrace03 ptrace03
@@ -59,6 +74,9 @@ ptrace05 ptrace05
 # Broken test; See: testcases/kernel/syscalls/ptrace/Makefile for more details.
 #ptrace06 ptrace06
 ptrace11 ptrace11
+
+rt_sigqueueinfo01 rt_sigqueueinfo01
+rt_tgsigqueueinfo01 rt_tgsigqueueinfo01
 
 semctl01 semctl01
 semctl02 semctl02
@@ -82,3 +100,9 @@ semop03 semop03
 shmat01 shmat01
 shmat02 shmat02
 shmat03 shmat03
+
+timer_create01 timer_create01
+timer_create02 timer_create02
+timer_create03 timer_create03
+timer_delete01 timer_delete01
+timer_delete02 timer_delete02
