@@ -34,6 +34,7 @@ struct test_case {
 	struct mq_attr *rq;
 	int ret;
 	int err;
+	int alt_err;
 	void (*setup)(void);
 	void (*cleanup)(void);
 };
@@ -96,6 +97,7 @@ static struct test_case tcase[] = {
 		.oflag = O_CREAT,
 		.ret = -1,
 		.err = EINVAL,
+		.alt_err = ENOENT, /* Musl library reports this error for empty mqueue name */
 	},
 	{
 		.desc = "NORMAL",
@@ -260,9 +262,11 @@ static void do_test(unsigned int i)
 	}
 
 	if (TST_ERR != tc->err) {
-		tst_res(TFAIL | TTERRNO, "%s expected errno: %d",
-			tc->desc, TST_ERR);
-		goto CLEANUP;
+		if (TST_ERR != tc->alt_err) {
+			tst_res(TFAIL | TTERRNO, "%s expected errno: %d",
+				tc->desc, TST_ERR);
+			goto CLEANUP;
+		}
 	}
 
 	if (TST_RET != tc->ret) {
