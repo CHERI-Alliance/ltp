@@ -97,9 +97,9 @@ Assumptions:
                        *TRIPLE* & *MORELLO_SUPPORT* in `Building Musl`)
     LTP_BUILD        - out-of-tree build path (created by LTP's build.sh script if needed)
     LTP_INSTALL      - destination path where LTP tests are to be installed
-    TARGETS          - build targets, currently only pan and testcases/kernel/syscalls
-                       are supported, it can be further narrowed down for specific syscall
-                       testcases:
+    TARGETS          - build targets, currently only pan, tools/apicmds and
+                       testcases/kernel/syscalls are supported, it can be further narrowed
+                       down for specific syscall testcases:
                        TARGETS="pan testcases/kernel/syscalls/${syscall}"
     TARGET_FEATURE   - morello+c64 (purecap) only: -march=morello+c64
 
@@ -117,7 +117,7 @@ Assumptions:
     export CONFIGURE_OPT_EXTRA="--prefix=/ --host=aarch64-linux-gnu --disable-metadata --without-numa"
 
     MAKE_OPTS="TST_NEWER_64_SYSCALL=no TST_COMPAT_16_SYSCALL=no" \
-    TARGETS="pan testcases/kernel/syscalls" BUILD_DIR="$LTP_BUILD" \
+    TARGETS="pan tools/apicmds testcases/kernel/syscalls" BUILD_DIR="$LTP_BUILD" \
     CFLAGS="$CFLAGS" LDFLAGS="$LDFLAGS" \
     ./build.sh -t cross -o out -ip "${LTP_INSTALL}"
 
