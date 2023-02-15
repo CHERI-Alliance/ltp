@@ -34,8 +34,6 @@
 
 #define PID_MAX_PATH "/proc/sys/kernel/pid_max"
 #define THREADS_MAX_PATH "/proc/sys/kernel/threads-max"
-#define CGROUPS_V1_SLICE_FMT "/sys/fs/cgroup/pids/user.slice/user-%d.slice/pids.max"
-#define CGROUPS_V2_SLICE_FMT "/sys/fs/cgroup/user.slice/user-%d.slice/pids.max"
 /* Leave some available processes for the OS */
 #define PIDS_RESERVE 50
 
@@ -99,18 +97,53 @@ static int read_session_pids_limit(const char *path_fmt, int uid,
 
 static int get_session_pids_limit(void (*cleanup_fn) (void))
 {
-	int max_pids, uid;
+	char path[PATH_MAX + 1];
+	char cgroup_pids[PATH_MAX + 1];
+	char catchall;
+	int uid, ret = 0;
 
 	uid = get_session_uid();
-	max_pids = read_session_pids_limit(CGROUPS_V2_SLICE_FMT, uid, cleanup_fn);
-	if (max_pids < 0)
-		max_pids = read_session_pids_limit(CGROUPS_V1_SLICE_FMT, uid,
-						   cleanup_fn);
+	/* Check for generic cgroup v1 pid.max */
+	ret = FILE_LINES_SCANF(cleanup_fn, "/proc/self/cgroup",
+						   "%*d:pids:%s\n", cgroup_pids);
+	/*
+	 * This is a bit of a hack of scanf format strings. Indeed, if all
+	 * conversion specifications have been matched the return of scanf will be
+	 * the same whether any outstanding literal characters match or not.
+	 * As we want to match the literal part, we can add a catchall after it
+	 * so that it won't be counted if the literal part doesn't match.
+	 * This makes the macro go to the next line until the catchall, thus
+	 * the literal parts, is matched.
+	 *
+	 * Assume that the root of the mount is '/'. It can be anything,
+	 * but it should be '/' on any normal system.
+	 */
+	if (!ret)
+		ret = FILE_LINES_SCANF(cleanup_fn, "/proc/self/mountinfo",
+							   "%*s %*s %*s %*s %s %*[^-] - cgroup %*s %*[rw],pid%c",
+							   path, &catchall);
 
-	if (max_pids < 0)
-		return -1;
+	if (!ret) {
+		strncat(path, cgroup_pids, PATH_MAX);
+		strncat(path, "/pids.max", PATH_MAX);
+		return read_session_pids_limit(path, uid, cleanup_fn);
+	}
 
-	return max_pids;
+	/* Check for generic cgroup v2 pid.max */
+	ret = FILE_LINES_SCANF(cleanup_fn, "/proc/self/cgroup",
+						   "%*d::%s\n", cgroup_pids);
+	if (!ret)
+		ret = FILE_LINES_SCANF(cleanup_fn, "/proc/self/mountinfo",
+							   "%*s %*s %*s %*s %s %*[^-] - cgroup2 %c",
+							   path, &catchall);
+
+	if (!ret) {
+		strncat(path, cgroup_pids, PATH_MAX);
+		strncat(path, "/pids.max", PATH_MAX);
+		return read_session_pids_limit(path, uid, cleanup_fn);
+	}
+
+	return -1;
 }
 
 static int get_used_pids(void (*cleanup_fn) (void))
