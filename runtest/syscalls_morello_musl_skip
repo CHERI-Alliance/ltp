@@ -1,0 +1,18 @@
+# All the following tests from the syscalls test list are failing in Aarch64
+# Musl-based systems (Alpine, Debian...). Thus they depend on Musl or LTP,
+# rather than the kernel, to be fixed.
+# MUSL - Depends on Musl release >= morello-release-1.6.0
+bpf_prog02
+gethostbyname_r01
+mq_open01
+nftw01
+nftw6401
+open13
+perf_event_open02
+recvmmsg01
+sbrk01
+sendmsg01
+setgroups03
+sigrelse01
+sigtimedwait01
+sigwaitinfo01

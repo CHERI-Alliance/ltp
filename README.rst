@@ -136,6 +136,37 @@ Running tests:
 
     runltp -f morello_transitional,morello_transitional_extended
 
+Skipping tests:
+---------------
+
+In certain cases, you might want to skip tests that are known to be failing or are yet to be supported.
+
+This is done by passing a file containing the names of the tests to be skip with the option ``-S`` to
+``runltp``.
+
+We currently provide the following skip files under ``runtest/``:
+ - ``syscalls_morello_musl_skip``: Skips all tests failing on a regular AArch64 Musl based system.
+ - ``syscalls_morello_skip``: Skips all tests not considered due to the Morello build setup,
+   or the run environment.
+ - ``syscalls_morello_purecap_skip``: Skips all tests not considered while testing with purecap binaries.
+
+``runltp`` does not support passing multiple skip files, however this can be circumvented by using
+process substitution.
+
+To use all relevant skip files for plain AArch64:
+
+.. code-block::
+
+    ./runltp -f syscalls -S <( cat runtest/syscalls_morello{,_musl}_skip )
+
+To use all relevant skip files for pure-capability:
+
+.. code-block::
+
+    ./runltp -f syscalls -S <( cat runtest/syscalls_morello{,_musl,_purecap}_skip )
+
+
+These skip files are comprehensive only for morello release 1.6 and above.
 
 Developers playground
 ---------------------
