@@ -1,10 +1,6 @@
 # This skip file contains all the tests skipped from the syscalls command file
 # for testing the PCuABI kernel in purecap.
 
-# io_uring is not currently supported in purecap,
-# this test is expected to fail.
-io_uring01
-
 # These tests share capabilities between proccesses through shared memory.
 # This is explicitly prevented by the PCuABI, so there's no point running them.
 process_vm_readv02

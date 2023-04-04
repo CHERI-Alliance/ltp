@@ -41,6 +41,10 @@ io_submit01 io_submit01
 io_submit02 io_submit02
 io_submit03 io_submit03
 
+#KERN - io_uring*: depends on Morello Linux kernel release > morello-release-1.6.0
+io_uring01 io_uring01
+io_uring02 io_uring02
+
 #KERN - keyctl*: depends on Morello Linux kernel release >= morello-release-1.5.0
 keyctl01 keyctl01
 keyctl02 keyctl02
