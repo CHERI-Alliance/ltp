@@ -203,10 +203,10 @@ static int submit_to_uring_sq(struct submitter *s, struct tcase *tc)
 	sqe->flags = 0;
 	sqe->fd = fd;
 	sqe->opcode = tc->enter_flags;
-	sqe->addr = (unsigned long)iov->iov_base;
+	sqe->addr = (uintptr_t)iov->iov_base;
 	sqe->len = BLOCK_SZ;
 	sqe->off = 0;
-	sqe->user_data = (unsigned long long)iov;
+	sqe->user_data = (uintptr_t)iov;
 	sring->array[index] = index;
 	tail = next_tail;
 

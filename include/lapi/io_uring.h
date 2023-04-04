@@ -21,6 +21,10 @@
 #include <linux/io_uring.h>
 #endif
 
+/*
+ * Don't need to pull in the following uAPI structs for newer kernels as long as
+ * the uAPI header is included.
+ */
 #ifndef IOSQE_FIXED_FILE
 
 #ifndef __kernel_rwf_t

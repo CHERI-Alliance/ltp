@@ -102,7 +102,7 @@ static void drain_fallback(void)
 		sqe_ptr->opcode = IORING_OP_SENDMSG;
 		sqe_ptr->flags = IOSQE_IO_DRAIN;
 		sqe_ptr->fd = sockpair[0];
-		sqe_ptr->addr = (__u64)&spam_header;
+		sqe_ptr->addr = (uintptr_t)&spam_header;
 		sqe_ptr->user_data = SPAM_MARK;
 		uring.sqr_array[tail & *uring.sqr_mask] = i;
 	}
@@ -112,7 +112,7 @@ static void drain_fallback(void)
 	sqe_ptr->opcode = IORING_OP_SENDMSG;
 	sqe_ptr->flags = IOSQE_IO_DRAIN;
 	sqe_ptr->fd = sendsock;
-	sqe_ptr->addr = (__u64)&beef_header;
+	sqe_ptr->addr = (uintptr_t)&beef_header;
 	sqe_ptr->user_data = BEEF_MARK;
 	uring.sqr_array[tail & *uring.sqr_mask] = i;
 	count = ++i;
@@ -217,7 +217,7 @@ static void run(void)
 	sqe_ptr->opcode = IORING_OP_SENDMSG;
 	sqe_ptr->flags = IOSQE_ASYNC;
 	sqe_ptr->fd = sendsock;
-	sqe_ptr->addr = (__u64)&beef_header;
+	sqe_ptr->addr = (uintptr_t)&beef_header;
 	sqe_ptr->user_data = BEEF_MARK;
 	uring.sqr_array[tail & *uring.sqr_mask] = 0;
 	tail++;
