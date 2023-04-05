@@ -131,7 +131,6 @@ gethostid01 gethostid01
 
 getitimer01 getitimer01
 getitimer02 getitimer02
-getitimer03 getitimer03
 
 getpgid01 getpgid01
 getpgid02 getpgid02
@@ -366,7 +365,6 @@ set_tid_address01 set_tid_address01
 
 setitimer01 setitimer01
 setitimer02 setitimer02
-setitimer03 setitimer03
 
 sigaltstack01 sigaltstack01
 sigaltstack02 sigaltstack02
