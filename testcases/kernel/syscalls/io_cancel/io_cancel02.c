@@ -18,11 +18,21 @@
 
 #include <libaio.h>
 
+static io_context_t ctx;
+
+static void setup(void)
+{
+	TST_EXP_PASS_SILENT(io_setup(1, &ctx));
+}
+
+static void cleanup(void)
+{
+	if (ctx)
+		TST_EXP_PASS_SILENT(io_destroy(ctx));
+}
+
 static void run(void)
 {
-	io_context_t ctx;
-
-	memset(&ctx, 0, sizeof(ctx));
 	TEST(io_cancel(ctx, NULL, NULL));
 
 	if (TST_RET == 0) {
@@ -44,6 +54,8 @@ static struct tst_test test = {
 		"CONFIG_AIO=y",
 		NULL
 	},
+	.setup = setup,
+	.cleanup = cleanup,
 	.test_all = run,
 };
 

@@ -16,11 +16,21 @@
 #include "tst_test.h"
 #include "lapi/syscalls.h"
 
+static aio_context_t ctx;
+
+static void setup(void)
+{
+	TST_EXP_PASS_SILENT(tst_syscall(__NR_io_setup, 1, &ctx));
+}
+
+static void cleanup(void)
+{
+	if (ctx)
+		TST_EXP_PASS_SILENT(tst_syscall(__NR_io_destroy, ctx));
+}
+
 static void run(void)
 {
-	aio_context_t ctx;
-
-	memset(&ctx, 0, sizeof(ctx));
 	TST_EXP_FAIL(tst_syscall(__NR_io_cancel, ctx, NULL, NULL), EFAULT);
 }
 
@@ -29,5 +39,7 @@ static struct tst_test test = {
 		"CONFIG_AIO=y",
 		NULL
 	},
+	.setup = setup,
+	.cleanup = cleanup,
 	.test_all = run,
 };
