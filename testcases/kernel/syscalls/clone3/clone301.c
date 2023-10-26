@@ -112,9 +112,9 @@ static void run(unsigned int n)
 	pid_t pid;
 
 	args->flags = tc->flags;
-	args->pidfd = (uint64_t)(&pidfd);
-	args->child_tid = (uint64_t)(&child_tid);
-	args->parent_tid = (uint64_t)(&parent_tid);
+	args->pidfd = (uintptr_t)(&pidfd);
+	args->child_tid = (uintptr_t)(&child_tid);
+	args->parent_tid = (uintptr_t)(&parent_tid);
 	args->exit_signal = tc->exit_signal;
 	args->stack = 0;
 	args->stack_size = 0;
