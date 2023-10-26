@@ -93,7 +93,7 @@ struct test_case_t {
 		    EFAULT, setup1, cleanup1, "invalid option buffer"}
 	,
 	{
-	PF_INET, SOCK_DGRAM, 0, SIOCATMARK, &optval,
+	PF_INET, SOCK_DGRAM, 0, SIOCATMARK, &ifr,
 		    (struct sockaddr *)&fsin1, sizeof(fsin1), -1,
 		    EINVAL, setup1, cleanup1, "ATMARK on UDP"}
 	, {
