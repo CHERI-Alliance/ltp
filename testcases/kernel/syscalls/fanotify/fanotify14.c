@@ -26,6 +26,7 @@
 #define _GNU_SOURCE
 #include "tst_test.h"
 #include <errno.h>
+#include <stdbool.h>
 
 #ifdef HAVE_SYS_FANOTIFY_H
 #include "fanotify.h"
@@ -66,6 +67,12 @@ static struct test_case_t {
 	struct test_case_flags_t mask;
 	int expected_errno;
 	int *pfd;
+	/*
+	 * This should be handled by min_kver from the test itself,
+	 * but as in this case it's a set of test cases ...
+	 */
+	bool verify_kver;
+
 } test_cases[] = {
 	/* FAN_REPORT_FID without class FAN_CLASS_NOTIF is not valid */
 	{
@@ -229,6 +236,7 @@ static struct test_case_t {
 		.mask = { FAN_ACCESS, "anonymous pipe"},
 		.pfd = pipes,
 		.expected_errno = EINVAL,
+		.verify_kver = true,
 	},
 	/* filesystem mark on anonymous pipe is not valid */
 	{
@@ -237,6 +245,7 @@ static struct test_case_t {
 		.mask = { FAN_ACCESS, "anonymous pipe"},
 		.pfd = pipes,
 		.expected_errno = EINVAL,
+		.verify_kver = true,
 	},
 	/* permission events in mask with priority < FAN_CLASS_CONTENT are not valid */
 	{
@@ -269,6 +278,11 @@ static void do_test(unsigned int number)
 
 	if (tc->init.flags & ~supported_init_flags) {
 		tst_res(TCONF, "Unsupported init flags");
+		return;
+	}
+
+	if (tc->verify_kver && tst_kvercmp(6, 5, 0) < 0) {
+		tst_res(TCONF, "Required kernel version 6.5.0 or higher");
 		return;
 	}
 
