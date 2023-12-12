@@ -1,5 +1,18 @@
 #DESCRIPTION: Morello transitional extended ABI system calls
 
+#KERN - depends on Morello Linux kernel release > morello-release-1.7.0
+# requires CAP_SYS_ADMIN or CAP_BPF, or enabling unprivileged bpf with:
+#	echo "0" > /proc/sys/kernel/unprivileged_bpf_disabled
+bpf_map01 bpf_map01
+bpf_prog01 bpf_prog01
+bpf_prog02 bpf_prog02
+bpf_prog03 bpf_prog03
+bpf_prog04 bpf_prog04
+bpf_prog05 bpf_prog05
+bpf_prog06 bpf_prog06
+bpf_prog07 bpf_prog07
+bpf_valid_attr bpf_valid_attr
+
 #KERN - depends on Morello Linux kernel release > morello-release-1.5.0
 brk01 brk01
 brk02 brk02
