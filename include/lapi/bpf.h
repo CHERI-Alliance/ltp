@@ -791,10 +791,6 @@ enum bpf_func_id {
 /* End copy from tools/include/filter.h */
 
 /* Start copy from tools/lib/bpf  */
-static inline uint64_t ptr_to_u64(const void *ptr)
-{
-	return (uint64_t) (unsigned long) ptr;
-}
 
 static inline int bpf(enum bpf_cmd cmd, union bpf_attr *attr, unsigned int size)
 {

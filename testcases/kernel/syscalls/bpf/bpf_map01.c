@@ -57,8 +57,8 @@ void run(unsigned int n)
 
 	memset(attr, 0, sizeof(*attr));
 	attr->map_fd = fd;
-	attr->key = ptr_to_u64(key);
-	attr->value = ptr_to_u64(val_get);
+	attr->key = (uintptr_t)key;
+	attr->value = (uintptr_t)val_get;
 
 	memset(val_get, 'x', VAL_SZ);
 
@@ -92,8 +92,8 @@ void run(unsigned int n)
 
 	memset(attr, 0, sizeof(*attr));
 	attr->map_fd = fd;
-	attr->key = ptr_to_u64(key);
-	attr->value = ptr_to_u64(val_set);
+	attr->key = (uintptr_t)key;
+	attr->value = (uintptr_t)val_set;
 	attr->flags = BPF_ANY;
 
 	TEST(bpf(BPF_MAP_UPDATE_ELEM, attr, sizeof(*attr)));
@@ -109,8 +109,8 @@ void run(unsigned int n)
 
 	memset(attr, 0, sizeof(*attr));
 	attr->map_fd = fd;
-	attr->key = ptr_to_u64(key);
-	attr->value = ptr_to_u64(val_get);
+	attr->key = (uintptr_t)key;
+	attr->value = (uintptr_t)val_get;
 
 	TEST(bpf(BPF_MAP_LOOKUP_ELEM, attr, sizeof(*attr)));
 	if (TST_RET == -1) {

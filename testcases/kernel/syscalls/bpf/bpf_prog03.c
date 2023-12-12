@@ -123,8 +123,8 @@ static void run(void)
 
 	memset(attr, 0, sizeof(*attr));
 	attr->map_fd = map_fd;
-	attr->key = ptr_to_u64(key);
-	attr->value = ptr_to_u64(val);
+	attr->key = (uintptr_t)key;
+	attr->value = (uintptr_t)val;
 	attr->flags = BPF_ANY;
 
 	TEST(bpf(BPF_MAP_UPDATE_ELEM, attr, sizeof(*attr)));

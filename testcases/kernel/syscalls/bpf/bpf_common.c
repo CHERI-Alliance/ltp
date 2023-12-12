@@ -73,8 +73,8 @@ void bpf_map_array_get(const int map_fd,
 
 	elem_attr = (union bpf_attr) {
 		.map_fd = map_fd,
-		.key = ptr_to_u64(array_indx),
-		.value = ptr_to_u64(array_val),
+		.key = (uintptr_t)array_indx,
+		.value = (uintptr_t)array_val,
 		.flags = 0
 	};
 
@@ -105,10 +105,10 @@ void bpf_init_prog_attr(union bpf_attr *const attr,
 	memcpy(buf, prog, prog_size);
 	memset(attr, 0, sizeof(*attr));
 	attr->prog_type = BPF_PROG_TYPE_SOCKET_FILTER;
-	attr->insns = ptr_to_u64(buf);
+	attr->insns = (uintptr_t)buf;
 	attr->insn_cnt = prog_len;
-	attr->license = ptr_to_u64("GPL");
-	attr->log_buf = ptr_to_u64(log_buf);
+	attr->license = (uintptr_t)"GPL";
+	attr->log_buf = (uintptr_t)log_buf;
 	attr->log_size = log_size;
 	attr->log_level = 1;
 }
