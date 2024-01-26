@@ -34,6 +34,9 @@ epoll_wait02 epoll_wait02
 epoll_wait03 epoll_wait03
 epoll_wait04 epoll_wait04
 epoll_wait05 epoll_wait05
+epoll_wait06 epoll_wait06
+epoll_wait07 epoll_wait07
+epoll_wait99 epoll_wait99
 epoll_pwait01 epoll_pwait01
 epoll_pwait02 epoll_pwait02
 epoll_pwait03 epoll_pwait03
@@ -72,6 +75,7 @@ keyctl09 keyctl09
 mq_open01 mq_open01
 mq_notify01 mq_notify01
 mq_notify02 mq_notify02
+mq_notify03 mq_notify03
 mq_timedsend01 mq_timedsend01
 mq_timedreceive01 mq_timedreceive01
 mq_unlink01 mq_unlink01
@@ -106,12 +110,12 @@ semctl08 semctl08
 semctl09 semctl09
 semget01 semget01
 semget02 semget02
-semget03 semget03
 semget05 semget05
-semget06 semget06
 semop01 semop01
 semop02 semop02
 semop03 semop03
+semop04 semop04
+semop05 semop05
 
 #KERN - shmat*: depends on Morello Linux kernel release >= morello-release-1.5.0
 shmat01 shmat01
