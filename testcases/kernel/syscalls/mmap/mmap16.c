@@ -41,6 +41,12 @@
 static int parentfd = -1;
 static int childfd = -1;
 
+#ifdef __CHERI_PURE_CAPABILITY__
+#define MREMAP_FLAGS MREMAP_MAYMOVE
+#else
+#define MREMAP_FLAGS 0
+#endif
+
 static void do_child(void)
 {
 	int offset;
@@ -72,7 +78,7 @@ static void do_child(void)
 
 	SAFE_FTRUNCATE(childfd, page_size * 2);
 
-	addr = mremap(addr, FS_BLOCKSIZE, 2 * page_size, 0);
+	addr = mremap(addr, FS_BLOCKSIZE, 2 * page_size, MREMAP_FLAGS);
 	if (addr == MAP_FAILED)
 		tst_brk(TBROK | TERRNO, "mremap failed unexpectedly");
 
