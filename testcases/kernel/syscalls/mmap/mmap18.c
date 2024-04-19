@@ -73,6 +73,10 @@ static void setup(void)
 		tst_brk(TCONF, "Test can't be performed with stack grows up architecture");
 
 	page_size = getpagesize();
+
+#ifdef __CHERI_PURE_CAPABILITY__
+	tst_brk(TCONF, "Cannot test MAP_GROWSDOWN in purecap: not supported");
+#endif
 }
 
 /*
