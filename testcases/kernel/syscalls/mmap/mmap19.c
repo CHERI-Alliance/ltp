@@ -50,8 +50,8 @@ static void run(void)
 	SAFE_MUNMAP(mm1, LEN);
 	SAFE_MUNMAP(mm2, LEN);
 
-	mm1 = SAFE_MMAP(save_mm2, LEN, PROT_READ, MAP_PRIVATE, f1, 0);
-	mm2 = SAFE_MMAP(save_mm1, LEN, PROT_READ, MAP_PRIVATE, f2, 0);
+	mm1 = SAFE_MMAP((void *)(ptraddr_t)save_mm2, LEN, PROT_READ, MAP_PRIVATE, f1, 0);
+	mm2 = SAFE_MMAP((void *)(ptraddr_t)save_mm1, LEN, PROT_READ, MAP_PRIVATE, f2, 0);
 
 	if (mm1 != save_mm2 || mm2 != save_mm1)
 		tst_res(TINFO, "mmap not using same address");

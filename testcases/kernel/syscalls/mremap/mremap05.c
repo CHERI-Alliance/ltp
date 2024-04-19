@@ -128,8 +128,10 @@ static void *get_test_area(int size, int free_area)
 		 MAP_PRIVATE | MAP_ANONYMOUS, 0, 0);
 	if (p == MAP_FAILED)
 		tst_brkm(TBROK | TERRNO, cleanup, "get_test_area mmap");
-	if (free_area)
+	if (free_area) {
 		free_test_area(p, size);
+		p = (void *)(ptraddr_t)p;
+	}
 	return p;
 }
 

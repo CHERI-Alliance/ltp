@@ -65,7 +65,8 @@ static void do_child(void)
 			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	SAFE_MUNMAP(addr, page_size * 2);
 
-	addr = SAFE_MMAP(addr, FS_BLOCKSIZE, PROT_WRITE | PROT_READ, MAP_SHARED, childfd, 0);
+	addr = SAFE_MMAP((void *)(ptraddr_t)addr, FS_BLOCKSIZE,
+			 PROT_WRITE | PROT_READ, MAP_SHARED, childfd, 0);
 
 	addr[0] = 'a';
 
