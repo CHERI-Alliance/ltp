@@ -131,6 +131,11 @@ int main(int ac, char **av)
 		if (errno == EFAULT) {
 			tst_resm(TPASS, "mremap() Fails, 'old region not "
 				 "mapped', errno %d", TEST_ERRNO);
+#ifdef __CHERI_PURE_CAPABILITY__
+		} else if (errno == EINVAL) {
+			tst_resm(TPASS, "mremap() Fails, 'invalid capability', "
+				 "errno %d", TEST_ERRNO);
+#endif
 		} else {
 			tst_resm(TFAIL, "mremap() Fails, "
 				 "'Unexpected errno %d", TEST_ERRNO);
