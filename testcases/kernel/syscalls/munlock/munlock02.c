@@ -36,6 +36,7 @@ static void setup(void)
 	 * unmap part of the area, to create the condition for ENOMEM
 	 */
 	addr += 2 * pg_size;
+	len -= 2 * pg_size;
 	SAFE_MUNMAP(addr, 4 * pg_size);
 }
 
