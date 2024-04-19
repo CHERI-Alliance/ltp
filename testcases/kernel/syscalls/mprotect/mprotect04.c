@@ -240,8 +240,9 @@ static void testfunc_protexec(void)
 
 	sig_caught = 0;
 
-	p = SAFE_MMAP(cleanup, 0, page_sz, PROT_READ | PROT_WRITE,
-		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	p = SAFE_MMAP(cleanup, 0, page_sz,
+		      PROT_READ | PROT_WRITE | PROT_MAX(PROT_READ | PROT_WRITE | PROT_EXEC),
+		      MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 
 #ifdef USE_FUNCTION_DESCRIPTORS
 	func_descr_t opd;

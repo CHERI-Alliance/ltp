@@ -29,7 +29,9 @@ static void setup(void)
 static void run(void)
 {
 	fd = SAFE_OPEN(TEST_FILE, O_RDWR | O_CREAT, 0777);
-	addr = SAFE_MMAP(0, fullsize, PROT_READ, MAP_SHARED, fd, 0);
+	addr = SAFE_MMAP(0, fullsize,
+			 PROT_READ | PROT_MAX(PROT_READ | PROT_WRITE | PROT_EXEC),
+			 MAP_SHARED, fd, 0);
 
 	if (mprotect(addr + pagesize, pagesize, PROT_EXEC))
 		tst_res(TFAIL | TERRNO, "mprotect failed to exec");

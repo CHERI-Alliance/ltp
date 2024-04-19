@@ -346,7 +346,8 @@ void check_mfd_writeable(const char *filename, const int lineno, int fd)
 	 * mprotect(PROT_WRITE) allows writing
 	 */
 	p = check_mmap(filename, lineno, NULL, MFD_DEF_SIZE,
-			PROT_READ, MAP_SHARED, fd, 0);
+	               PROT_READ | PROT_MAX(PROT_READ | PROT_WRITE),
+	               MAP_SHARED, fd, 0);
 
 	check_mprotect(filename, lineno, p, MFD_DEF_SIZE,
 			PROT_READ | PROT_WRITE);

@@ -86,7 +86,8 @@ int main(int ac, char **av)
 		} while (0 < num_bytes);
 
 		/* mmap the PAGESIZE bytes as read only. */
-		addr = SAFE_MMAP(cleanup, 0, sizeof(buf), PROT_READ,
+		addr = SAFE_MMAP(cleanup, 0, sizeof(buf),
+				 PROT_READ | PROT_MAX(PROT_READ | PROT_WRITE),
 				 MAP_SHARED, fd, 0);
 
 		if ((pid = tst_fork()) == -1)

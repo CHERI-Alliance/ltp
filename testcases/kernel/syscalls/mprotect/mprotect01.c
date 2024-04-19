@@ -145,7 +145,9 @@ static void setup3(struct test_case *self)
 	/*
 	 * mmap the PAGESIZE bytes as read only.
 	 */
-	self->addr = mmap(0, self->len, PROT_READ, MAP_SHARED, fd, 0);
+	self->addr = mmap(0, self->len,
+			  PROT_READ | PROT_MAX(PROT_READ | PROT_WRITE),
+			  MAP_SHARED, fd, 0);
 	if (self->addr == MAP_FAILED)
 		tst_brkm(TBROK, cleanup, "mmap failed");
 
