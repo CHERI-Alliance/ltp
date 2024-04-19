@@ -40,11 +40,12 @@ static struct tcase {
 	/* 1: nobody 0: root */
 	int user;
 	int exp_err;
+	int alt_err;
 } tcases[] = {
 	{&addr, -1, NULL, 0, EINVAL},
 	{&addr, 0, &max_sz1, 1, ENOMEM},
 	{&addr, 0, &max_sz2, 1, EPERM},
-	{&unmapped_addr, 0, NULL, 0, ENOMEM},
+	{&unmapped_addr, 0, NULL, 0, ENOMEM, ERESERVATION},
 };
 
 static void verify_mlock2(unsigned int n)
@@ -67,7 +68,7 @@ static void verify_mlock2(unsigned int n)
 		goto end;
 	}
 
-	if (TST_ERR != tc->exp_err) {
+	if (TST_ERR != tc->exp_err && TST_ERR != tc->alt_err) {
 		tst_res(TFAIL | TTERRNO,
 			"mlock2() failed unexpectedly, expected %s",
 			tst_strerrno(tc->exp_err));

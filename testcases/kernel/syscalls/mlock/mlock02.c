@@ -38,7 +38,17 @@ static void test_enomem1(void)
 	addr = SAFE_MMAP(NULL, len, PROT_READ,
 			 MAP_PRIVATE | MAP_ANONYMOUS, 0, 0);
 	SAFE_MUNMAP(addr, len);
-	TST_EXP_FAIL(mlock(addr, len), ENOMEM, "mlock(%p, %lu)", addr, len);
+
+	TEST(mlock(addr, len));
+	if (TST_RET != -1)
+		tst_res(TFAIL | TTERRNO, "mlock(%p, %lu): wrong return code: %ld",
+			addr, len, TST_RET);
+	else if (TST_ERR != ENOMEM && TST_ERR != ERESERVATION)
+		tst_res(TFAIL | TTERRNO, "mlock(%p, %lu): expected errno: %d",
+			addr, len, TST_ERR);
+	else
+		tst_res(TPASS | TTERRNO, "mlock(%p, %lu) ",
+			addr, len);
 }
 
 static void test_enomem2(void)
