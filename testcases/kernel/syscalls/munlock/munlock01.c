@@ -28,22 +28,15 @@ static void verify_munlock(unsigned int i)
 	struct tcase *tc = &tcases[i];
 
 	tst_res(TINFO, "%s", tc->msg);
-	addr = SAFE_MALLOC(tc->len);
+	addr = SAFE_MMAP(NULL, tc->len, PROT_READ | PROT_WRITE,
+			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	SAFE_MLOCK(addr, tc->len);
 	TST_EXP_PASS(munlock(addr, tc->len), "munlock(%p, %d)", addr, tc->len);
-	free(addr);
-	addr = NULL;
-}
-
-static void cleanup(void)
-{
-	if (addr)
-		free(addr);
+	SAFE_MUNMAP(addr, tc->len);
 }
 
 static struct tst_test test = {
 	.needs_root = 1,
 	.test = verify_munlock,
 	.tcnt = ARRAY_SIZE(tcases),
-	.cleanup = cleanup,
 };

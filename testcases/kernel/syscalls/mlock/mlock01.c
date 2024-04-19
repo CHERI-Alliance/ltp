@@ -30,21 +30,14 @@ static void do_mlock(unsigned int i)
 	struct tcase *tc = &tcases[i];
 
 	tst_res(TINFO, "%s", tc->msg);
-	addr = SAFE_MALLOC(tc->len);
+	addr = SAFE_MMAP(NULL, tc->len, PROT_READ | PROT_WRITE,
+			 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
 	TST_EXP_PASS(mlock(addr, tc->len), "mlock(%p, %d)", addr, tc->len);
-	free(addr);
-	addr = NULL;
-}
-
-static void cleanup(void)
-{
-	if (addr)
-		free(addr);
+	SAFE_MUNMAP(addr, tc->len);
 }
 
 static struct tst_test test = {
 	.needs_root = 1,
 	.test = do_mlock,
 	.tcnt = ARRAY_SIZE(tcases),
-	.cleanup = cleanup,
 };
