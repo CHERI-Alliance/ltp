@@ -55,6 +55,10 @@ static void test_mmap(void)
 
 	if (address == MAP_FAILED && errno == EEXIST)
 		tst_res(TPASS, "mmap set errno to EEXIST as expected");
+#ifdef __CHERI_PURE_CAPABILITY__
+	else if (address == MAP_FAILED && errno == EINVAL)
+		tst_res(TPASS, "mmap set errno to EINVAL as expected");
+#endif
 	else
 		tst_res(TFAIL | TERRNO, "mmap failed, with unexpected error "
 			"code, expected EEXIST");
