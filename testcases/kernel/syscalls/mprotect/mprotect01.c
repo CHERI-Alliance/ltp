@@ -55,6 +55,7 @@ struct test_case {
 	int prot;
 	int error;
 	void (*setupfunc) (struct test_case *self);
+	int alt_error;
 };
 
 static void cleanup(void);
@@ -105,7 +106,7 @@ int main(int ac, char **av)
 				continue;
 			}
 
-			if (TEST_ERRNO == TC[i].error) {
+			if (TEST_ERRNO == TC[i].error || TEST_ERRNO == TC[i].alt_error) {
 				tst_resm(TPASS, "expected failure - "
 					 "errno = %d : %s", TEST_ERRNO,
 					 strerror(TEST_ERRNO));
@@ -156,6 +157,10 @@ static void setup3(struct test_case *self)
 static void setup(void)
 {
 	tst_sig(FORK, DEF_HANDLER, cleanup);
+
+#ifdef __CHERI_PURE_CAPABILITY__
+	TC[0].alt_error = EINVAL;
+#endif
 
 	TEST_PAUSE;
 }
