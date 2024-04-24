@@ -6,3 +6,7 @@
 process_vm_readv02
 process_vm_readv03
 process_vm_writev02
+
+# This test is currently incompatible with the PCuABI specification
+# (mremap() into unmapped space in an existing reservation).
+mremap06
