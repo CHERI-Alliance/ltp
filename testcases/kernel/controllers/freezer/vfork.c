@@ -349,7 +349,7 @@ int main(int argc, char **argv)
 			} else {
 
 				if (ptrace(PTRACE_SETOPTIONS, child, NULL,
-					   PTRACE_O_TRACEVFORK) == -1) {
+					   (void *)(uintptr_t)PTRACE_O_TRACEVFORK) == -1) {
 					tst_resm(TINFO | TERRNO,
 						 "ptrace(PTRACE_SETOPTIONS) "
 						 "failed.");

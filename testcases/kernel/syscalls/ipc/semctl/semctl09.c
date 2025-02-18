@@ -60,7 +60,7 @@ static inline int do_semctl(int semid, int semnum, int cmd)
 
 	switch (tst_variant) {
 	case 0:
-		return tst_syscall(__NR_semctl, semid, semnum, cmd, un);
+		return tst_syscall(__NR_semctl, semid, semnum, cmd, un.__buf);
 	case 1:
 		return semctl(semid, semnum, cmd, un);
 	}

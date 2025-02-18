@@ -190,7 +190,7 @@ static void *get_func(void *mem, size_t *func_page_offset)
 	void *func_copy_start, *page_to_copy;
 	void *mem_start = mem;
 #ifdef __CHERI_PURE_CAPABILITY__
-	void *exec_func_ptr = cheri_address_set(cheri_pcc_get(), &exec_func);
+	void *exec_func_ptr = cheri_address_set(cheri_pcc_get(), (unsigned long)&exec_func);
 #else
 	void *exec_func_ptr = &exec_func;
 #endif

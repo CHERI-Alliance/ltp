@@ -29,7 +29,7 @@ static int libc_semctl(int semid, int semnum, int cmd, union semun arg)
 
 static int sys_semctl(int semid, int semnum, int cmd, union semun arg)
 {
-	return tst_syscall(__NR_semctl, semid, semnum, cmd, arg);
+	return tst_syscall(__NR_semctl, semid, semnum, cmd, arg.__buf);
 }
 
 static struct tcases {

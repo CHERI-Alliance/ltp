@@ -17,7 +17,11 @@
 
 
 /* LO_HI_LONG taken from glibc */
+#if __SIZEOF_LONG__ == 4
 # define LO_HI_LONG(val) (long) (val), (long) (((uint64_t) (val)) >> 32)
+#else
+# define LO_HI_LONG(val) (long) (val)
+#endif
 
 #if !defined(HAVE_PREADV)
 static inline ssize_t preadv(int fd, const struct iovec *iov, int iovcnt,
