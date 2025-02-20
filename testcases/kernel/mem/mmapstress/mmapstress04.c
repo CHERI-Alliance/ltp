@@ -28,7 +28,8 @@ static void setup(void)
 	 * Pick large enough area, PROT_NONE doesn't matter,
 	 * because we remap it later.
 	 */
-	mmap_area = SAFE_MMAP(NULL, page_size * NUM_PAGES, PROT_NONE,
+	mmap_area = SAFE_MMAP(NULL, page_size * NUM_PAGES,
+		PROT_NONE | PROT_MAX(PROT_READ|PROT_WRITE),
 		MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 }
 

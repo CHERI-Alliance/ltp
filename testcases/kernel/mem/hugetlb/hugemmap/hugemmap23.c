@@ -159,7 +159,7 @@ static void run_test(unsigned int i)
 
 	tst_res(TINFO, "Test Name: %s", tc->tname);
 
-	p = SAFE_MMAP(NULL, tc->len1*hpage_size, tc->prot1, MAP_SHARED, fd, 0);
+	p = SAFE_MMAP(NULL, tc->len1*hpage_size, tc->prot1 | PROT_MAX(PROT_READ | PROT_WRITE | PROT_EXEC), MAP_SHARED, fd, 0);
 
 	ret = test_prot(p, tc->prot1, tc->prot1_str);
 	if (ret)

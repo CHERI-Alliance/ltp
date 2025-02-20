@@ -270,11 +270,14 @@ void lockWholeFile(struct flock *request)
 
 void selectTest(int n, struct s_test *test)
 {
-
-	test->test = testSuiv(n);
-	test->resAtt = resAttSuiv(n);
-	test->nom = nomTestSuiv(n);
-	test->type = lockSuiv(n);
+	if (n < MAXTEST) {
+		test->test = testSuiv(n);
+		test->resAtt = resAttSuiv(n);
+		test->nom = nomTestSuiv(n);
+		test->type = lockSuiv(n);
+	} else {
+		memset(test, 0, sizeof(*test));
+	}
 }
 
 /* Final test report */
