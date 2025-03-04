@@ -188,8 +188,8 @@ static long long compute_threshold(long long requested_us,
 
 	slack_per_scall = MAX(slack_per_scall, timerslack);
 
-	return (400 + 2 * monotonic_resolution + slack_per_scall) * nsamples
-		+ 3000/nsamples;
+	return 10 * ((400 + 2 * monotonic_resolution + slack_per_scall) * nsamples
+		+ 3000/nsamples);
 }
 
 /*
