@@ -207,9 +207,10 @@ void *threads(void *thread_id_)
 {
 	int thread_id = (uintptr_t) thread_id_;
 	char errmsg[80];
-	FILE *fd_list[MAXFILES];
+	FILE **fd_list;
 	int i;
 
+	fd_list = calloc(MAXFILES, sizeof(FILE *));
 	/* Open files */
 	for (i = 0; i < numfiles; i++) {
 		if (debug)
