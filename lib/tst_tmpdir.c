@@ -57,6 +57,7 @@
  *
  *********************************************************/
 #define _GNU_SOURCE
+#include <limits.h>
 #include <sys/mman.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -137,6 +138,17 @@ const char *tst_get_tmpdir_root(void)
 		return NULL;
 	}
 	return env_tmpdir;
+}
+
+static void tst_get_rp_tmpdir(char *tmppath)
+{
+	const char *tmp = getenv("TMPDIR");
+
+	if (!tmp)
+		tmp = TEMPDIR;
+
+	if (!realpath(tmp, tmppath))
+		tst_brkm(TBROK, NULL, "Getting real path of %s failed", tmp);
 }
 
 const char *tst_get_startwd(void)
@@ -262,7 +274,7 @@ static int rmobj(const char *obj, char **errmsg)
 void tst_tmpdir(void)
 {
 	char template[PATH_MAX];
-	const char *env_tmpdir;
+	char tmp_rp_path[PATH_MAX];
 	char *errmsg;
 
 	/*
@@ -270,8 +282,8 @@ void tst_tmpdir(void)
 	 * environment variable TMPDIR if it is available, otherwise
 	 * use our default TEMPDIR.
 	 */
-	env_tmpdir = tst_get_tmpdir_root();
-	snprintf(template, PATH_MAX, "%s/LTP_%.3sXXXXXX", env_tmpdir, TCID);
+	tst_get_rp_tmpdir(&tmp_rp_path[0]);
+	snprintf(template, PATH_MAX, "%s/LTP_%.3sXXXXXX", tmp_rp_path, TCID);
 
 	/* Make the temporary directory in one shot using mkdtemp. */
 	if (mkdtemp(template) == NULL) {
