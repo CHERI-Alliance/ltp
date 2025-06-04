@@ -278,6 +278,12 @@ static struct tst_test test = {
 	.mntpoint = MNTPOINT,
 	.mount_device = 1,
 	.all_filesystems = 1,
+	.skip_filesystems = (const char *const []){
+		"ext2",
+		"vfat",
+		"tmpfs",
+		NULL
+	},
 	.min_runtime = 60,
 	.needs_root = 1,
 };
