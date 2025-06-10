@@ -17,7 +17,7 @@
 #include "lapi/sched.h"
 
 static struct clone_args *valid_args, *invalid_args;
-unsigned long stack;
+uintptr_t stack;
 static int *invalid_address;
 
 static struct tcase {
@@ -27,7 +27,7 @@ static struct tcase {
 	uint64_t flags;
 	int **pidfd;
 	int exit_signal;
-	unsigned long stack;
+	uintptr_t stack;
 	unsigned long stack_size;
 	unsigned long tls;
 	int exp_errno;
@@ -41,7 +41,7 @@ static struct tcase {
 	{"fs-newns", &valid_args, sizeof(*valid_args), CLONE_FS | CLONE_NEWNS, NULL, SIGCHLD, 0, 0, 0, EINVAL},
 	{"invalid pidfd", &valid_args, sizeof(*valid_args), CLONE_PIDFD, &invalid_address, SIGCHLD, 0, 0, 0, EFAULT},
 	{"invalid signal", &valid_args, sizeof(*valid_args), 0, NULL, CSIGNAL + 1, 0, 0, 0, EINVAL},
-	{"zero-stack-size", &valid_args, sizeof(*valid_args), 0, NULL, SIGCHLD, (unsigned long)&stack, 0, 0, EINVAL},
+	{"zero-stack-size", &valid_args, sizeof(*valid_args), 0, NULL, SIGCHLD, (uintptr_t)&stack, 0, 0, EINVAL},
 	{"invalid-stack", &valid_args, sizeof(*valid_args), 0, NULL, SIGCHLD, 0, 4, 0, EINVAL},
 	/*
 	 * Don't test CLONE_CHILD_SETTID and CLONE_PARENT_SETTID:
