@@ -39,7 +39,11 @@ static void *stress_thread_fn(void *arg)
 {
 	while (1)
 		/* Don't optimize the busy loop out. */
+#ifdef __CHERI_PURE_CAPABILITY__
+		asm volatile("" : "+C" (arg));
+#else
 		asm volatile("" : "+r" (arg));
+#endif
 
 	return NULL;
 }

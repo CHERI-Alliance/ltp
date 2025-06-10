@@ -9,7 +9,7 @@
 #define LAPI_ABISIZE_H__
 
 /* __WORDSIZE replacement */
-#if defined(__LP64__) || defined(_LP64)
+#if defined(__LP64__) || defined(_LP64) || (defined(__CHERI_ADDRESS_BITS__) && (__CHERI_ADDRESS_BITS__ == 64))
 # define TST_ABI64
 # define TST_ABI 64
 #else
