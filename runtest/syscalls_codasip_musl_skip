@@ -1,0 +1,8 @@
+# This skip file contains all the tests skipped from the syscalls command file
+# because they fail due to musl libc
+
+# sbrk is a wrapper for brk, which is not supported on CHERI
+# see: https://git.morello-project.org/morello/kernel/linux/-/wikis/Morello-pure-capability-kernel-user-Linux-ABI-specification#brk
+sbrk01
+sbrk02
+sbrk03
