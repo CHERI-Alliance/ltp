@@ -1,0 +1,10 @@
+# This skip file contains all the tests skipped from the syscalls command file
+# because they fail/take too long on Qemu
+
+# Stress tests
+msgstress01
+msgstress02
+msgstress03
+msgstress04
+fork13
+fork14
