@@ -107,7 +107,7 @@ static void pids_running(struct tag_pgrp *running, int keep_active);
 static int check_pids(struct tag_pgrp *running, int *num_active,
 		      int keep_active, FILE * logfile, FILE * failcmdfile,
 		      FILE *tconfcmdfile, struct orphan_pgrp *orphans,
-		      int fmt_print, int *failcnt, int *tconfcnt,
+		      int fmt_print, int *failcnt, int *tconfcnt, int *tskipcnt,
 		      int quiet_mode, int no_kmsg);
 static void propagate_signal(struct tag_pgrp *running, int keep_active,
 			     struct orphan_pgrp *orphans);
@@ -170,6 +170,7 @@ int main(int argc, char **argv)
 	int num_active = 0;
 	int failcnt = 0;  /* count of total testcases that failed. */
 	int tconfcnt = 0; /* count of total testcases that return TCONF */
+	int tskipcnt = 0; /* count of total testcases that skipped by skiplist */
 	int err, i;
 	int starts = -1;
 	int timed = 0;
@@ -594,7 +595,7 @@ int main(int argc, char **argv)
 
 		err = check_pids(running, &num_active, keep_active, logfile,
 				 failcmdfile, tconfcmdfile, orphans, fmt_print,
-				 &failcnt, &tconfcnt, quiet_mode, no_kmsg);
+				 &failcnt, &tconfcnt, &tskipcnt, quiet_mode, no_kmsg);
 		if (Debug & Drunning) {
 			pids_running(running, keep_active);
 			orphans_running(orphans);
@@ -654,8 +655,9 @@ int main(int argc, char **argv)
 		fprintf(logfile,
 			"\n-----------------------------------------------\n");
 		fprintf(logfile, "Total Tests: %d\n", coll->cnt);
-		fprintf(logfile, "Total Skipped Tests: %d\n", tconfcnt);
-		fprintf(logfile, "Total Failures: %d\n", failcnt);
+		fprintf(logfile, "Total Unsupported Tests (CONF): %d\n", tconfcnt);
+		fprintf(logfile, "Total Skipped Tests (SKIP): %d\n", tskipcnt);
+		fprintf(logfile, "Total Failures (FAIL): %d\n", failcnt);
 		fprintf(logfile, "Kernel Version: %s\n", unamebuf.release);
 		fprintf(logfile, "Machine Architecture: %s\n",
 			unamebuf.machine);
@@ -712,7 +714,7 @@ static int
 check_pids(struct tag_pgrp *running, int *num_active, int keep_active,
 	   FILE *logfile, FILE *failcmdfile, FILE *tconfcmdfile,
 	   struct orphan_pgrp *orphans, int fmt_print, int *failcnt,
-	   int *tconfcnt, int quiet_mode, int no_kmsg)
+	   int *tconfcnt, int *tskipcnt, int quiet_mode, int no_kmsg)
 {
 	int w;
 	pid_t cpid;
@@ -820,6 +822,9 @@ check_pids(struct tag_pgrp *running, int *num_active, int keep_active,
 						    0 && w == TCONF) {
 							++*tconfcnt;
 							result_str = "CONF";
+						} else if (w == TSKIP) {
+							++*tskipcnt;
+							result_str = "SKIP";
 						} else if (w != 0) {
 							++*failcnt;
 							result_str = "FAIL";
