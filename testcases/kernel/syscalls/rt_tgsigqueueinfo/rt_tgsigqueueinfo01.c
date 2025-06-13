@@ -39,6 +39,7 @@ static void sigusr1_handler(int signum, siginfo_t *uinfo,
 void *send_rcv_func(void *arg)
 {
 	siginfo_t uinfo;
+	pid_t pid;
 
 	signum_rcv = 0;
 	sigval_rcv = NULL;
@@ -47,8 +48,9 @@ void *send_rcv_func(void *arg)
 	uinfo.si_code = SI_QUEUE;
 	uinfo.si_ptr = sigval_send;
 
+	pid = tst_syscall(__NR_gettid);
 	TEST(tst_syscall(__NR_rt_tgsigqueueinfo, getpid(),
-			 syscall(__NR_gettid), SIGUSR1, &uinfo));
+			 pid, SIGUSR1, &uinfo));
 	if (TST_RET)
 		tst_brk(TFAIL | TTERRNO, "rt_tgsigqueueinfo failed");
 
