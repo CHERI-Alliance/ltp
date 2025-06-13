@@ -6,3 +6,9 @@
 sbrk01
 sbrk02
 sbrk03
+
+# getcontext syscall not implemented in musl
+getcontext01
+
+# addseverity syscall (used by fmtmsg01) not impleemented in musl
+fmtmsg01
