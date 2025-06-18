@@ -8,3 +8,10 @@ msgstress03
 msgstress04
 fork13
 fork14
+
+# Test requires a SCSI device and runs up to 1h
+ioctl_sg01
+
+# Test requires 5GB free space
+sendfile09
+sendfile09_64

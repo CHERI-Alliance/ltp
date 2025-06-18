@@ -1,14 +1,61 @@
 # This skip file contains all the tests skipped from the syscalls command file
 # because they fail due to musl libc
 
-# sbrk is a wrapper for brk, which is not supported on CHERI
-# see: https://git.morello-project.org/morello/kernel/linux/-/wikis/Morello-pure-capability-kernel-user-Linux-ABI-specification#brk
-sbrk01
-sbrk02
-sbrk03
-
 # getcontext syscall not implemented in musl
 getcontext01
 
-# addseverity syscall (used by fmtmsg01) not impleemented in musl
+# addseverity syscall (used by fmtmsg01) not implemented in musl
 fmtmsg01
+
+# Non-POSIX library function mallinfo not implemented by musl
+mallinfo02
+mallinfo2_01
+
+# Non-POSIX library function mallopt not implemented by musl
+mallopt01
+
+# sethostid library function not implemented by musl
+gethostid01
+
+# Test requires msqid64_ds struct members 'msg_(s|r|c)_time_high' only available
+# on musl for 32-bit arches, see:
+# $MUSL/bakewell-linux-libc-headers/usr/include/asm-generic/msgbuf.h
+msgctl05
+
+# Test requires semid64_ds struct member 'time_high' only available
+# on musl for 32-bit arches, see:
+# $MUSL/bakewell-linux-libc-headers/usr/include/asm-generic/sembuf.h
+semctl08
+
+# Test requires shmid64_ds struct member 'time_high' only available
+# on musl for 32-bit arches, see:
+# $MUSL/bakewell-linux-libc-headers/usr/include/asm-generic/shmbuf.h
+shmctl06
+
+# set_thread_area implementation of musl not compiling with its ltp test
+set_thread_area01
+
+# socketcall syscall not implemented in musl on RISC-V
+socketcall01
+socketcall02
+socketcall03
+
+# sysctl syscall not implemented in musl on RISC-V
+sysctl01
+sysctl03
+sysctl04
+
+# sysfs syscall not implemented in musl on RISC-V
+sysfs01
+sysfs02
+sysfs03
+sysfs04
+sysfs05
+
+# ustat syscall not implemented in musl on RISC-V
+ustat01
+ustat02
+
+# statx10/11 requires a struct member 'stx_dio_(offset|mem)_align' not present in musl
+statx10
+statx11

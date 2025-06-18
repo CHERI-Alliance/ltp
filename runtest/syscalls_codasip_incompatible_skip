@@ -1,0 +1,49 @@
+# This skip file contains all the tests skipped from the syscalls command file
+# because they are incompatible with our system or deprecated. So they will most
+# likely stay here till the end of time.
+
+# sbrk is a wrapper for brk, which is not compatible with purecap ABI
+# see: https://git.morello-project.org/morello/kernel/linux/-/wikis/Morello-pure-capability-kernel-user-Linux-ABI-specification#brk
+sbrk01
+sbrk02
+sbrk03
+
+# The mmap flag MAP_GROWSDOWN is not compatible with purecap ABI,
+# see: https://git.morello-project.org/morello/kernel/linux/-/wikis/Morello-pure-capability-kernel-user-Linux-ABI-specification#mmap
+mmap18
+
+# mremap to unmapped space within an existing reservation is not compatible with purecap ABI
+# see https://git.morello-project.org/morello/kernel/linux/-/wikis/Morello-pure-capability-kernel-user-Linux-ABI-specification#reservations
+mremap06
+
+# Arch-specific tests that are not supported on RISC-V
+cacheflush01
+futimesat01
+pkey01
+profil01
+switch01
+readdir21
+ssetmask01
+signal06
+
+# I/O-port related syscalls not supported on RISC-V
+ioperm01
+ioperm02
+iopl01
+iopl02
+
+# Ptrace tests specific to x86_64 (mainly former bugs)
+ptrace04
+ptrace07
+ptrace08
+ptrace09
+ptrace10
+
+# Tests require CONFIG_MANDATORY_FILE_LOCKING=y which was removed by:
+# https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h=linux-6.10.y&id=f7e33bdbd6d1bdf9c3df8bba5abcf3399f957ac3
+ftruncate04
+ftruncate04_64
+
+# Test requires CONFIG_UBSAN_SIGNED_OVERFLOW=y which was removed by:
+# https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/commit/?h=linux-6.10.y&id=6aaa31aeb9cf260e1b7155cc11ec864f052db5ec
+kill13
