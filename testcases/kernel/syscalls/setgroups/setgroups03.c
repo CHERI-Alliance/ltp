@@ -25,6 +25,11 @@
 
 #define TESTUSER	"nobody"
 
+// Musl has NGROUPS(_MAX) set to 32, hence we redefine it here to
+// ensure that the first test case fails.
+#undef NGROUPS
+#define NGROUPS 65536
+
 static GID_T *glist1, *glist2, *glist3;
 static struct passwd *user_info;
 
