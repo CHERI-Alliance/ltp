@@ -10,7 +10,9 @@ static int my_sigwaitinfo(const sigset_t * set, siginfo_t * info,
 }
 
 struct sigwait_test_desc tests[] = {
+#ifdef __GLIBC__
 	{ test_empty_set, SIGUSR1},
+#endif
 	{ test_unmasked_matching, SIGUSR1},
 	{ test_masked_matching, SIGUSR1},
 	{ test_unmasked_matching_noinfo, SIGUSR1},
