@@ -24,6 +24,7 @@ profil01
 switch01
 readdir21
 ssetmask01
+sgetmask01
 signal06
 
 # I/O-port related syscalls not supported on RISC-V
