@@ -26,6 +26,7 @@ readdir21
 ssetmask01
 sgetmask01
 signal06
+prctl10
 
 # I/O-port related syscalls not supported on RISC-V
 ioperm01
