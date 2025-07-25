@@ -1,14 +1,6 @@
 # This skip file contains all the tests skipped from the syscalls command file
 # because we lack support for features required by the tests currently.
 
-# We are missing libaio support currently
-eventfd06
-io_cancel02
-io_pgetevents01
-io_pgetevents02
-io_setup01
-io_submit01
-
 # Require user space programs which is currently not supported
 # mkfs.btrfs
 ioctl08
