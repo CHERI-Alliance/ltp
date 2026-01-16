@@ -100,6 +100,7 @@
 #include <getopt.h>
 
 #include "test.h"
+#include "safe_macros.h"
 
 /* GLOBAL DEFINES                                                             */
 #define SIGENDSIG    -1		/* end of signal marker                             */
@@ -189,7 +190,7 @@ static void set_timer(int run_time)
 /******************************************************************************/
 static void *thread_fault(void *args)
 {
-	long *local_args = args;	/* local pointer to list of arguments        */
+	intptr_t *local_args = args;	/* local pointer to list of arguments        */
 	/* local_args[THNUM]   - the thread number   */
 	/* local_args[MAPADDR] - map address         */
 	/* local_args[PAGESIZ] - page size           */
@@ -282,7 +283,7 @@ int map_and_thread(char *tmpfile,
 	int thrd_ndx = 0;	/* index to the number of threads created    */
 	int map_type = 0;	/* specifies the type of the mapped object   */
 	void *th_status;	/* status of the thread when it is finished  */
-	long th_args[5];	/* argument list passed to  thread_fault()   */
+	intptr_t th_args[5];	/* argument list passed to  thread_fault()   */
 	char *empty_buf = NULL;	/* empty buffer used to fill temp file       */
 	long pagesize		/* contains page size at runtime             */
 	    = sysconf(_SC_PAGESIZE);
@@ -369,7 +370,7 @@ int map_and_thread(char *tmpfile,
 	/* so that we can assume that each thread will run on a single CPU in     */
 	/* of SMP machines. Currently we will create NR_CPUS number of threads.   */
 
-	th_args[1] = (long)map_addr;
+	th_args[1] = (intptr_t)map_addr;
 	th_args[2] = pagesize;
 	th_args[3] = fault_type;
 	do {
@@ -533,14 +534,19 @@ static int test5(void)
 	int fork_ndx = 0;
 	pid_t pid = 0;
 	int wait_status = 0;
+	void *dummy;
 
 	tst_resm(TINFO, "test5: Test case tests the race condition between "
 		 "simultaneous fork - exit faults in the same address space.");
 
 	/* increment the  program's  data  space  by 200*1024 (BRKSZ) bytes       */
 
-	if (sbrk(BRKSZ) == (void *) - 1) {
-		perror("test5(): sbrk()");
+	dummy = SAFE_MMAP(NULL, 0, BRKSZ,
+			  PROT_READ | PROT_WRITE,
+			  MAP_PRIVATE | MAP_ANONYMOUS,
+			  -1, 0);
+	if (dummy == MAP_FAILED) {
+		perror("test5(): mmap()");
 		fflush(NULL);
 		return FAILED;
 	}
@@ -558,13 +564,8 @@ static int test5(void)
 
 	} while (fork_ndx++ < NUMTHREAD);
 
-	if (sbrk(-BRKSZ) == (void *) - 1) {
-		tst_resm(TINFO, "test5(): rollback sbrk failed");
-		fflush(NULL);
-		perror("test5(): sbrk()");
-		fflush(NULL);
-		return FAILED;
-	}
+	SAFE_MUNMAP(NULL, dummy, BRKSZ);
+
 	return SUCCESS;
 }
 
@@ -585,12 +586,17 @@ static int test6(void)
 	pid_t pid = 0;
 	int wait_status;
 	char *argv_init[2] = { "arg1", NULL };
+	void *dummy;
 
 	tst_resm(TINFO, "test6: Test case tests the race condition between "
 		 "simultaneous fork -exec - exit faults in the same address space.");
 
 	/* increment the  program's  data  space  by 200*1024 (BRKSZ) bytes       */
-	if (sbrk(BRKSZ) == (void *) - 1) {
+	dummy = SAFE_MMAP(NULL, 0, BRKSZ,
+			  PROT_READ | PROT_WRITE,
+			  MAP_PRIVATE | MAP_ANONYMOUS,
+			  -1, 0);
+	if (dummy == MAP_FAILED) {
 		perror("test6(): sbrk()");
 		fflush(NULL);
 		return FAILED;
@@ -618,13 +624,7 @@ static int test6(void)
 
 	} while (fork_ndx++ < NUMTHREAD);
 
-	if (sbrk(-BRKSZ) == (void *) - 1) {
-		tst_resm(TINFO, "test6(): rollback sbrk failed");
-		fflush(NULL);
-		perror("test6(): sbrk()");
-		fflush(NULL);
-		return FAILED;
-	}
+	SAFE_MUNMAP(NULL, dummy, BRKSZ);
 
 	return res;
 }
