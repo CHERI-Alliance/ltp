@@ -40,6 +40,7 @@ static void *alloc_zero_page(void *baseaddr)
 {
 	int i;
 	void *ret;
+	baseaddr = (void *)(unsigned long)baseaddr;
 
 	/* Find aligned chunk of address space. MAP_HUGETLB doesn't work. */
 	for (i = 0; i < 16; i++, baseaddr += thp_size) {
