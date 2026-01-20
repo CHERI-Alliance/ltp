@@ -202,6 +202,7 @@ static void setup(void)
 	distant_area = SAFE_MMAP(0, distant_mmap_size, PROT_WRITE | PROT_READ,
 			MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
 	SAFE_MUNMAP(distant_area, distant_mmap_size);
+	distant_area = (void *)(unsigned long)distant_area;
 	distant_area += distant_mmap_size / 2;
 
 	sigptr.sa_sigaction = sig_handler;

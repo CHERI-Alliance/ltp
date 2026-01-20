@@ -55,6 +55,8 @@ static void run_test(void)
 
 	SAFE_MUNMAP(p, hpage_size);
 
+	p = (void *)(unsigned long)p;
+
 	/* 1) Try a misaligned hint address */
 	q = mmap(p + page_size, hpage_size, PROT_READ|PROT_WRITE,
 		 MAP_PRIVATE, fd, 0);
