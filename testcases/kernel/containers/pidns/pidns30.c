@@ -99,7 +99,7 @@ static void run(void)
 		return;
 	}
 
-	mqd = SAFE_MQ_OPEN(MQNAME, O_RDWR | O_CREAT | O_EXCL, 0777, 0);
+	mqd = SAFE_MQ_OPEN(MQNAME, O_RDWR | O_CREAT | O_EXCL, 0777, NULL);
 
 	TST_CHECKPOINT_WAKE_AND_WAIT(0);
 
