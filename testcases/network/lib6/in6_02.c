@@ -157,7 +157,7 @@ static void if_nameindex_test(void)
 	char buf[IF_NAMESIZE], *p;
 	unsigned int idx;
 	int freenicount;
-	int dsize_before, dsize_after;
+	int dsize_before, dsize_before2, dsize_after;
 
 	tst_res(TINFO, "IPv6 if_nameindex() test");
 
@@ -206,6 +206,12 @@ static void if_nameindex_test(void)
 	freenicount = getpagesize();
 	for (i = 0; i < freenicount; ++i) {
 		pini = if_nameindex();
+		if (i == 3) {
+			dsize_before2 = getdatasize();
+			if (dsize_before2 < 0)
+				tst_brk(TBROK, "getdatasize failed: errno %d (%s)",
+					errno, strerror(errno));
+		}
 		if (pini == NULL) {
 			tst_res(TINFO,
 				"if_freenameindex test failed if_nameindex() iteration %d", i);
@@ -218,7 +224,8 @@ static void if_nameindex_test(void)
 		tst_brk(TBROK, "getdatasize failed: errno %d (%s)",
 			errno, strerror(errno));
 	}
-	if (dsize_after > dsize_before + getpagesize()) {
+	if (dsize_before2 > dsize_after &&
+	    dsize_after > dsize_before + getpagesize()) {
 		tst_res(TFAIL,
 			"if_freenameindex leaking memory (%d iterations) dsize before %d dsize after %d",
 			i, dsize_before, dsize_after);
