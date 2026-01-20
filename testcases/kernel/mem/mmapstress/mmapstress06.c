@@ -61,7 +61,7 @@ extern int atoi(const char *);
 
 int main(int argc, char *argv[])
 {
-	caddr_t mmapaddr;
+	caddr_t mmapaddr = 0;
 	size_t pagesize = sysconf(_SC_PAGE_SIZE);
 	time_t t;
 	int sleep_time = 0;
@@ -76,6 +76,7 @@ int main(int argc, char *argv[])
 	}
 	(void)time(&t);
 //      (void)printf("%s: Started %s", argv[0], ctime(&t));  LTP Port
+#ifndef __CHERI_PURE_CAPABILITY__
 	if (sbrk(pagesize - ((ulong) sbrk(0) & (pagesize - 1))) == (char *)-1) {
 		ERROR("couldn't round up brk");
 		anyfail();
@@ -84,6 +85,7 @@ int main(int argc, char *argv[])
 		ERROR("couldn't find top of brk");
 		anyfail();
 	}
+#endif
 	/* mmapaddr is now on a page boundary after the brk segment */
 	if (mmap
 	    (mmapaddr, (ANON_GRAN_PAGES_MAX * NMFPTEPG + 1) * pagesize,
