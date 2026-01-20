@@ -186,6 +186,12 @@ static void cleanup(void);
 static int fd1 = -1;
 static char filename[LEN];
 
+/*
+ * Read only data buffer. We cannot use ADDRESS_OF_MAIN on CHERI
+ * because that is sealed.
+ */
+static const char ro_buf[10000];
+
 int main(int argc, char *argv[])
 {
 	int fblocks = 1;	/* Iterations. Default 1 */
@@ -471,7 +477,7 @@ int main(int argc, char *argv[])
 		l_fail = TRUE;
 	} else {
 		errno = 0;
-		ret = read(fd, (char *)((ulong) ADDRESS_OF_MAIN & pagemask),
+		ret = read(fd, (char *)(((uintptr_t)ro_buf + ~pagemask) & pagemask),
 			 count);
 		if (ret >= 0 || errno != EFAULT) {
 			tst_resm(TFAIL,
@@ -485,7 +491,7 @@ int main(int argc, char *argv[])
 			 strerror(errno));
 		l_fail = TRUE;
 	} else {
-		ret = write(fd, (char *)((ulong) ADDRESS_OF_MAIN & pagemask),
+		ret = write(fd, (char *)(((uintptr_t)ro_buf + ~pagemask) & pagemask),
 			  count);
 		if (ret < 0) {
 			tst_resm(TFAIL,
@@ -502,10 +508,12 @@ int main(int argc, char *argv[])
 	/* Test-16: read, write in non-existant space */
 	offset = 4096;
 	count = bufsize;
-	if ((buf1 =
-	     (char *)(((long)sbrk(0) + (shmsz - 1)) & ~(shmsz - 1))) == NULL) {
-		tst_brkm(TBROK | TERRNO, cleanup, "sbrk failed");
-	}
+	buf1 = SAFE_MMAP(NULL, 0, count + shmsz,
+			 PROT_READ|PROT_WRITE, MAP_ANON|MAP_PRIVATE, 0, 0);
+	SAFE_MUNMAP(NULL, buf1, count + shmsz);
+	buf1 = (void *)(((uintptr_t)buf1 + shmsz - 1) & ~shmsz - 1);
+	if (buf1 == NULL)
+		tst_brkm(TBROK | TERRNO, cleanup, "mmap failed");
 	if ((fd = open(filename, O_DIRECT | O_RDWR)) < 0) {
 		tst_brkm(TBROK | TERRNO, cleanup,
 			 "open(%s, O_DIRECT|O_RDWR) failed", filename);
