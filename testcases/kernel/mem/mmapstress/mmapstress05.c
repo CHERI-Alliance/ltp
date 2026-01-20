@@ -59,13 +59,7 @@ void ok_exit();
 #define ERROR(M)	(void)fprintf(stderr, "%s:  errno = %d; " M "\n", \
 				progname, errno);
 #define CLEAN	(void)close(fd); \
-		if (munmap(mmapaddr+pagesize, pagesize) == -1) { \
-			ERROR("munmap failed"); \
-		} \
-		if (munmap(mmapaddr, pagesize) == -1) { \
-			ERROR("munmap failed"); \
-		} \
-		if (munmap(mmapaddr+2*pagesize, pagesize) == -1) { \
+		if (munmap(buf, pagesize) == -1) { \
 			ERROR("munmap failed"); \
 		} \
 		if (unlink(tmpname)) { \
@@ -104,7 +98,7 @@ void cleanup(int sig)
 int main(int argc, char *argv[])
 {
 	size_t pagesize = (size_t) sysconf(_SC_PAGE_SIZE);
-	caddr_t mmapaddr;
+	char *mmapaddr;
 	char *buf;
 	time_t t;
 	int i;
@@ -118,18 +112,13 @@ int main(int argc, char *argv[])
 	progname = argv[0];
 	(void)time(&t);
 //      (void)printf("%s: Started %s", argv[0], ctime(&t)); LTP Port
-	if (sbrk(pagesize - ((ulong) sbrk(0) & (pagesize - 1))) == (char *)-1) {
-		ERROR("couldn't round up brk");
-		anyfail();
-	}
-	if ((buf = sbrk(pagesize)) == (char *)-1) {
+	buf = mmap(0, 4*pagesize, PROT_READ|PROT_WRITE,
+		   MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
+	if (buf == MAP_FAILED) {
 		ERROR("couldn't allocate output buffer");
 		anyfail();
 	}
-	if ((mmapaddr = (caddr_t) sbrk(0)) == (caddr_t) - 1) {
-		ERROR("couldn't find top of brk");
-		anyfail();
-	}
+	mmapaddr = buf;
 
 	/* i changed the second argument to NULL
 	   from argv[0]. otherwise it causes the
