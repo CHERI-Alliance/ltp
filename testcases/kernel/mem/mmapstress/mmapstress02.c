@@ -79,7 +79,7 @@ void cleanup(int sig)
 
 int main(int argc, char *argv[])
 {
-	caddr_t mmapaddr;
+	char *mmapaddr, *scratch;
 	size_t pagesize = sysconf(_SC_PAGE_SIZE);
 	time_t t;
 	int i;
@@ -108,26 +108,25 @@ int main(int argc, char *argv[])
 	CATCH_SIG(SIGINT);
 	CATCH_SIG(SIGQUIT);
 	CATCH_SIG(SIGTERM);
-	if (sbrk(2 * pagesize - ((ulong) sbrk(0) & (pagesize - 1))) ==
-	    (char *)-1) {
-		CLEANERROR("couldn't round up brk");
-		anyfail();
-	}
-	if ((mmapaddr = sbrk(0)) == (caddr_t) - 1) {
-		CLEANERROR("couldn't find top of brk");
+
+	scratch = mmap(0, pagesize, PROT_READ|PROT_WRITE,
+			MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (scratch == MAP_FAILED) {
+		CLEANERROR("couldn't mmap scratch page");
 		anyfail();
 	}
 	/* Write a page of garbage into the file, so we can mmap it without
 	 * asking for PROT_WRITE.
 	 */
-	for (i = pagesize; i; i--)
-		*(mmapaddr - i) = 'a';
-	if (write(fd, (char *)mmapaddr - pagesize, pagesize) != pagesize) {
+	for (i = 0; i < pagesize; i++)
+		scratch[i] = 'a';
+	if (write(fd, (char *)scratch, pagesize) != pagesize) {
 		CLEANERROR("write failed");
 		anyfail();
 	}
-	if (mmap(mmapaddr, pagesize, PROT_NONE,
-		 MAP_FIXED | MAP_PRIVATE | MAP_FILE, fd, 0) != mmapaddr) {
+	mmapaddr = mmap(0, pagesize,
+			PROT_NONE, MAP_PRIVATE | MAP_FILE, fd, 0);
+	if (mmapaddr == MAP_FAILED) {
 		CLEANERROR("couldn't mmap file");
 		anyfail();
 	}
@@ -160,6 +159,10 @@ int main(int argc, char *argv[])
 		anyfail();
 	}
 	if (munmap(mmapaddr, pagesize) == -1) {
+		CLEANERROR("munmap failed");
+		anyfail();
+	}
+	if (munmap(scratch, pagesize) == -1) {
 		CLEANERROR("munmap failed");
 		anyfail();
 	}
