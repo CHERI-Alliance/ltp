@@ -59,7 +59,11 @@ static void setup(void)
 {
 	clone3_supported_by_kernel();
 
+#if __SIZEOF_POINTER__ == 16
+	TST_EXP_EQ_SZ(sizeof(struct clone_args_minimal), 128);
+#else
 	TST_EXP_EQ_SZ(sizeof(struct clone_args_minimal), 64);
+#endif
 
 	void *p = tst_get_bad_addr(NULL);
 
