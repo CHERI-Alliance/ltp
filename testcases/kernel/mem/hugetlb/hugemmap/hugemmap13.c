@@ -51,7 +51,7 @@ static void run_test(void)
 			tst_res(TFAIL|TERRNO, "mmap() huge failed unexpected");
 		goto cleanup;
 	}
-	if (p != (void *)FOURGB) {
+	if ((unsigned long)p != FOURGB) {
 		tst_res(TFAIL, "Wrong address with MAP_FIXED huge");
 		goto cleanup;
 	}
@@ -76,7 +76,7 @@ static void run_test(void)
 			tst_res(TFAIL|TERRNO, "mmap() normal failed unexpected");
 		goto cleanup;
 	}
-	if (q != (void *)lowaddr) {
+	if ((unsigned long)q != lowaddr) {
 		tst_res(TFAIL, "Wrong address with MAP_FIXED normal");
 		goto cleanup;
 	}

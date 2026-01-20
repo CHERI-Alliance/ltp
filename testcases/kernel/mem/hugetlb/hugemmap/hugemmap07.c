@@ -102,7 +102,9 @@ static void run_test(void)
 	}
 cleanup:
 	SAFE_MUNMAP(p, hpage_size);
-	err = brk(brk0);
+	err = 0;
+	if (sbrk(0) != brk0)
+		err = brk(brk0);
 	if (err == -1)
 		tst_brk(TBROK, "Failed to set break at the original position");
 }

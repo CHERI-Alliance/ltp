@@ -80,7 +80,7 @@ static void run_test(void)
 			tst_res(TFAIL|TERRNO, "mmap() normal 1 failed unexpected");
 		goto cleanup;
 	}
-	if (q != (void *)highaddr) {
+	if ((unsigned long)q != highaddr) {
 		tst_res(TFAIL, "Wrong address with MAP_FIXED normal 1");
 		goto cleanup;
 	}

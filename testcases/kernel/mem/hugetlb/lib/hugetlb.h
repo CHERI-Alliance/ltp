@@ -18,7 +18,7 @@
 #include <sys/wait.h>
 #include "tst_test.h"
 
-#define PALIGN(p, a) ((void *)LTP_ALIGN((unsigned long)(p), (a)))
+#define PALIGN(p, a) ((void *)LTP_ALIGN((uintptr_t)(p), (a)))
 
 #define SHM_RD	0400
 #define SHM_WR	0200
