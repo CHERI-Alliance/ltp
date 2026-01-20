@@ -93,7 +93,7 @@ static void check_vma(void)
 	void *t, *u, *x;
 
 	create_bighole();
-	t = mmap(p, 3 * ps, PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+	t = mmap((void *)(unsigned long)p, 3 * ps, PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
 	if (t == MAP_FAILED)
 		tst_brkm(TBROK | TERRNO, cleanup, "mmap");
 	memset(t, 1, ps);
@@ -103,7 +103,7 @@ static void check_vma(void)
 		tst_brkm(TBROK | TERRNO, cleanup, "fork");
 	case 0:
 		memset(t, 2, ps);
-		u = mmap(t + 3 * ps, 3 * ps, PROT_WRITE,
+		u = mmap((void *)(unsigned long)t + 3 * ps, 3 * ps, PROT_WRITE,
 			 MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
 		if (u == MAP_FAILED) {
 			perror("mmap");
