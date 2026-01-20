@@ -237,9 +237,19 @@ void do_child(void)
 		mapped_addr = stack_addr + gap;
 
 	mapped_addr &= page_mask;
-	map = SAFE_MMAP((void *)mapped_addr, MAPPED_LEN,
-			PROT_READ|PROT_WRITE,
-			MAP_ANON|MAP_PRIVATE|MAP_FIXED, -1, 0);
+	while (1) {
+		map = mmap((void *)mapped_addr, MAPPED_LEN,
+				PROT_READ|PROT_WRITE,
+				MAP_ANON|MAP_PRIVATE|MAP_FIXED, -1, 0);
+		if (map != MAP_FAILED || errno != ERESERVATION)
+			break;
+		if (STACK_GROWSDOWN)
+			mapped_addr -= page_size;
+		else
+			mapped_addr += page_size;
+	}
+	if (map == MAP_FAILED)
+		tst_brk(TBROK | TERRNO, "Cannot mmap alt stack");
 	tst_res(TINFO, "Stack:0x%lx+0x%lx mmap:%p+0x%lx",
 		stack_addr, stack_size, map, MAPPED_LEN);
 
