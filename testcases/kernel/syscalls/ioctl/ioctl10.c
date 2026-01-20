@@ -153,7 +153,7 @@ static void verify_ioctl(void)
 	q->size = sizeof(*q);
 	q->query_addr = entry.vm_start;
 	q->query_flags = 0;
-	q->vma_name_addr = (uint64_t)(unsigned long)buf;
+	q->vma_name_addr = (uintptr_t)buf;
 	q->vma_name_size = sizeof(buf);
 
 	TST_EXP_PASS(ioctl(fd, PROCMAP_QUERY, q));
