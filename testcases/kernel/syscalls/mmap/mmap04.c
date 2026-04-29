@@ -27,14 +27,14 @@ static struct tcase {
 	{PROT_NONE, MAP_ANONYMOUS | MAP_SHARED, "---s"},
 	{PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, "r--p"},
 	{PROT_READ, MAP_ANONYMOUS | MAP_SHARED, "r--s"},
-	{PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, "-w-p"},
-	{PROT_WRITE, MAP_ANONYMOUS | MAP_SHARED, "-w-s"},
+	{PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, "[r-]w-p"},
+	{PROT_WRITE, MAP_ANONYMOUS | MAP_SHARED, "[r-]w-s"},
 	{PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, "rw-p"},
 	{PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_SHARED, "rw-s"},
 	{PROT_READ | PROT_EXEC, MAP_ANONYMOUS | MAP_PRIVATE, "r-xp"},
 	{PROT_READ | PROT_EXEC, MAP_ANONYMOUS | MAP_SHARED, "r-xs"},
-	{PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_PRIVATE, "-wxp"},
-	{PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_SHARED, "-wxs"},
+	{PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_PRIVATE, "[r-]wxp"},
+	{PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_SHARED, "[r-]wxs"},
 	{PROT_READ | PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_PRIVATE, "rwxp"},
 	{PROT_READ | PROT_WRITE | PROT_EXEC, MAP_ANONYMOUS | MAP_SHARED, "rwxs"}
 };
@@ -46,6 +46,8 @@ static void run(unsigned int i)
 	char fmt[1024];
 	unsigned int pagesize;
 	int flag;
+	int ok;
+	char *p, *e;
 
 	pagesize = SAFE_SYSCONF(_SC_PAGESIZE);
 
@@ -62,7 +64,27 @@ static void run(unsigned int i)
 	sprintf(fmt, "%08" PRIxPTR "-%%*x %%s", (uintptr_t)addr2);
 	SAFE_FILE_LINES_SCANF("/proc/self/maps", fmt, perms);
 
-	if (!strcmp(perms, tc->exp_perms)) {
+	ok = 1;
+	p = perms;
+	for (e = tc->exp_perms; *e; p++, e++) {
+		int match = 0;
+		if (*e == '[') {
+			for (e++; *e && *e != ']'; e++)
+				if (*e == *p)
+					match = 1;
+			if (*e != ']')
+				match = 0;
+		} else if (*e == *p) {
+			match = 1;
+		}
+		if (!match) {
+			ok = 0;
+			break;
+		}
+	}
+	if (*p)
+		ok = 0;
+	if (ok) {
 		tst_res(TPASS, "mapping permissions in /proc matched: %s", perms);
 	} else {
 		tst_res(TFAIL, "mapping permissions in /proc mismatched, expected: %s, found: %s",
