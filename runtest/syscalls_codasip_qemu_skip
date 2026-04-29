@@ -1,6 +1,9 @@
 # This skip file contains all the tests skipped from the syscalls command file
 # because they fail/take too long on Qemu
 
+# This has a race on very slow systems.
+fanotify22
+
 # Stress tests
 msgstress01
 msgstress02

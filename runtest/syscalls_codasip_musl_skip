@@ -1,11 +1,23 @@
 # This skip file contains all the tests skipped from the syscalls command file
 # because they fail due to musl libc
 
-# getcontext syscall not implemented in musl
-getcontext01
+# musl rejects some combinations of clone flags that LTP tests
+# for.
+clone08
 
 # addseverity syscall (used by fmtmsg01) not implemented in musl
 fmtmsg01
+
+# getcontext syscall not implemented in musl
+getcontext01
+
+# sethostid library function not implemented by musl
+gethostid01
+
+# gethostname02 checks for the linux behaviour of gethostname to
+# return ENAMETOOLONG but POSIX says that the hostname is truncated
+# if the buffer is not large enough. musl follows POSIX.
+gethostname02
 
 # Non-POSIX library function mallinfo not implemented by musl
 mallinfo02
@@ -14,13 +26,28 @@ mallinfo2_01
 # Non-POSIX library function mallopt not implemented by musl
 mallopt01
 
-# sethostid library function not implemented by musl
-gethostid01
-
 # Test requires msqid64_ds struct members 'msg_(s|r|c)_time_high' only available
 # on musl for 32-bit arches, see:
 # $MUSL/bakewell-linux-libc-headers/usr/include/asm-generic/msgbuf.h
 msgctl05
+
+# musl does not do error detection on pathconf calls (except for
+# the value of the name parameter) and returns fixed values.
+pathconf02
+
+# The POSIX behaviour for pwritev with O_APPEND files is to ignore
+# the O_APPEND but linux traditionally ignored the pwritev offset
+# instead. musl enforces POSIX behaviour, now.
+pwrite04
+pwrite04_64
+
+# LTP explicitly checks for the EINVAL if bufsize == 0.
+# However, musl has code the expressly avoids this and returns zero
+# instead. The is probably a POSIX thing.
+readlinkat02
+
+# sched_setscheduler syscall not supported by musl.
+sched_setscheduler04
 
 # Test requires semid64_ds struct member 'time_high' only available
 # on musl for 32-bit arches, see:
